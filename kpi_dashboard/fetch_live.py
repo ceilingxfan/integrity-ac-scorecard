@@ -522,10 +522,13 @@ def fetch_sold_by_departments(
 ) -> dict[str, str]:
     """Map landing job number → selling-job department via createdFromEstimateId.
 
-    Resolves non-Replacement/IAQ rows with a non-blank Sold By. Path:
-    landing job → createdFromEstimateId → estimate.jobId → selling job BU →
-    classify_bu. Jobs whose selling job BU cannot be recovered are omitted
-    (enrich reports them as unresolved).
+    Resolves:
+    - Non-Replacement/IAQ rows with a non-blank Sold By (primary Sold By path).
+    - Replacement/IAQ rows that are Marketed Lead / blank lead, or any
+      Replacement/IAQ row with a non-blank Sold By (fallback when setter BU is
+      missing). Path: landing → createdFromEstimateId → estimate.jobId →
+      selling job BU → classify_bu. Jobs whose selling job BU cannot be
+      recovered are omitted (enrich reports them as unresolved / marketed).
     """
     from kpi_dashboard.departments import (
         _as_float,
@@ -538,6 +541,10 @@ def fetch_sold_by_departments(
     bu_i = _col_index(jgm_columns, {"job business unit", "jobbusinessunit", "business unit"})
     num_i = _col_index(jgm_columns, {"job number", "jobnumber"})
     sold_i = _col_index(jgm_columns, {"sold by", "soldby"})
+    lead_i = _col_index(
+        jgm_columns,
+        {"lead generated from source tech", "leadgeneratedfromsourcetech"},
+    )
     if num_i is None or bu_i is None or sold_i is None:
         return {}
 
@@ -545,13 +552,17 @@ def fetch_sold_by_departments(
     for row in jgm_rows:
         bu = str(row[bu_i]) if bu_i < len(row) else ""
         landing, _ = classify_bu(bu)
-        if landing in {"Replacement", "IAQ"}:
-            continue
         rev = _as_float(row[rev_i]) if rev_i is not None and rev_i < len(row) else 0.0
         if rev <= 0.01:
             continue
         sold_by = str(row[sold_i]) if sold_i < len(row) else ""
-        if is_marketed_or_blank_lead(sold_by):
+        lead = str(row[lead_i]) if lead_i is not None and lead_i < len(row) else ""
+        if landing in {"Replacement", "IAQ"}:
+            # Marketed/blank lead always needs sold-by origin; tech leads with a
+            # Sold By also resolve so enrich can fall back if setter BU is missing.
+            if not is_marketed_or_blank_lead(lead) and is_marketed_or_blank_lead(sold_by):
+                continue
+        elif is_marketed_or_blank_lead(sold_by):
             continue
         job_number = str(row[num_i]) if num_i < len(row) else ""
         if job_number:
