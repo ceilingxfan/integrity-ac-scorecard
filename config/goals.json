@@ -1,0 +1,46 @@
+{
+  "year": 2026,
+  "month": 12,
+  "notes": "December 2026 goals. Christmas 2026-12-25 excluded from Total Jobs capacity.",
+  "metrics": {
+    "revenue_mtd": {
+      "label": "Revenue MTD",
+      "goal": 524678,
+      "unit": "money",
+      "notes": "Company completed revenue for the month"
+    },
+    "memberships_sold": {
+      "label": "Memberships Sold",
+      "goal": 32,
+      "unit": "count",
+      "notes": "December memberships sold goal."
+    },
+    "reviews": {
+      "label": "Reviews",
+      "goal": 18,
+      "unit": "count",
+      "notes": "December review goal."
+    },
+    "replacement_volume": {
+      "label": "Replacement Jobs",
+      "goal": 33,
+      "unit": "count",
+      "notes": "December replacement installs goal."
+    },
+    "total_jobs": {
+      "label": "Total Jobs",
+      "goal": 552,
+      "unit": "count",
+      "pace_basis": "working_days",
+      "goal_source": "tech_capacity",
+      "notes": "Completed jobs excluding install, sales, and IAQ. Weekdays: Jacob+Bo @3; Austin, JT, Tony, RJ, Eddie @4. Mon/Tue/Thu/Fri=26; Wed=22 (weekend tech off). Weekends 0. Christmas 2026-12-25 excluded."
+    },
+    "revenue_per_lead": {
+      "label": "Revenue per Lead",
+      "goal": 1000,
+      "unit": "money",
+      "pace_basis": "ratio",
+      "notes": "Company revenue divided by every completed job except the Sales business unit. December target is $1,000."
+    }
+  }
+}

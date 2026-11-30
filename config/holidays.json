@@ -1,0 +1,8 @@
+{
+  "notes": "Non-working holidays (excluded from Total Jobs capacity). Add YYYY-MM-DD dates as needed.",
+  "dates": [
+    "2026-09-07",
+    "2026-11-26",
+    "2026-12-25"
+  ]
+}
