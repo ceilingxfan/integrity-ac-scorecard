@@ -1,0 +1,244 @@
+{
+  "as_of": "2026-11-30",
+  "flows": {
+    "Maintenance->Replacement": [
+      {
+        "job_number": "85288514",
+        "job_type": "[H] Equipment Install Residential (C)",
+        "business_unit": "HVAC - Residential Replacement",
+        "revenue": 19613.0,
+        "source": "Maintenance",
+        "landing": "Replacement",
+        "credit_via": "lead setter job",
+        "lead": "Jacob Hanson",
+        "sold_by": "Brian Smith - TECH",
+        "label": "Donna Skinner"
+      },
+      {
+        "job_number": "68505429",
+        "job_type": "[H] Equipment Install Commercial",
+        "business_unit": "HVAC - Commercial Replacement",
+        "revenue": 13000.0,
+        "source": "Maintenance",
+        "landing": "Replacement",
+        "credit_via": "lead setter job",
+        "lead": "Ken Wilburn",
+        "sold_by": "Brian Smith - TECH",
+        "label": "Huntsville Hospital Urgent Care"
+      }
+    ],
+    "Maintenance->Service": [
+      {
+        "job_number": "68701762",
+        "job_type": "[H] Service Residential",
+        "business_unit": "HVAC - Residential Service",
+        "revenue": 2095.2,
+        "source": "Maintenance",
+        "landing": "Service",
+        "credit_via": "sold-by selling job",
+        "lead": "Marketed Lead",
+        "sold_by": "Jacob Hanson",
+        "label": "Tom Adkison"
+      },
+      {
+        "job_number": "85453512",
+        "job_type": "[H] Service Residential",
+        "business_unit": "HVAC - Residential Service",
+        "revenue": 1800.0,
+        "source": "Maintenance",
+        "landing": "Service",
+        "credit_via": "sold-by selling job",
+        "lead": "Marketed Lead",
+        "sold_by": "Jacob Hanson",
+        "label": "Charles Allen"
+      },
+      {
+        "job_number": "85353562",
+        "job_type": "[H] Service Residential",
+        "business_unit": "HVAC - Residential Service",
+        "revenue": 1125.0,
+        "source": "Maintenance",
+        "landing": "Service",
+        "credit_via": "sold-by selling job",
+        "lead": "Marketed Lead",
+        "sold_by": "RJ Oyanib",
+        "label": "Allison Jenkins"
+      },
+      {
+        "job_number": "84956358",
+        "job_type": "[H] Service Residential",
+        "business_unit": "HVAC - Residential Service",
+        "revenue": 890.0,
+        "source": "Maintenance",
+        "landing": "Service",
+        "credit_via": "sold-by selling job",
+        "lead": "Marketed Lead",
+        "sold_by": "Eddie Glenn",
+        "label": "Ed Hayes"
+      },
+      {
+        "job_number": "85060166",
+        "job_type": "[H] Service Commercial",
+        "business_unit": "HVAC - Commercial Service",
+        "revenue": 860.38,
+        "source": "Maintenance",
+        "landing": "Service",
+        "credit_via": "sold-by selling job",
+        "lead": "Marketed Lead",
+        "sold_by": "Austin Baker",
+        "label": "Haden Kim"
+      },
+      {
+        "job_number": "68846157",
+        "job_type": "[H] Service Residential",
+        "business_unit": "HVAC - Residential Service",
+        "revenue": 833.4,
+        "source": "Maintenance",
+        "landing": "Service",
+        "credit_via": "sold-by selling job",
+        "lead": "Marketed Lead",
+        "sold_by": "Kevin Winland",
+        "label": "MIKE MITTLEBEELER"
+      },
+      {
+        "job_number": "68782530",
+        "job_type": "[H] Service Commercial",
+        "business_unit": "HVAC - Commercial Service",
+        "revenue": 810.0,
+        "source": "Maintenance",
+        "landing": "Service",
+        "credit_via": "sold-by selling job",
+        "lead": "Marketed Lead",
+        "sold_by": "Austin Baker",
+        "label": "Huntsville Hospital Urgent Care"
+      },
+      {
+        "job_number": "85669044",
+        "job_type": "[H] Service Residential",
+        "business_unit": "HVAC - Residential Service",
+        "revenue": 652.93,
+        "source": "Maintenance",
+        "landing": "Service",
+        "credit_via": "sold-by selling job",
+        "lead": "Marketed Lead",
+        "sold_by": "Tony Brown",
+        "label": "Francisca Mancia"
+      },
+      {
+        "job_number": "85669479",
+        "job_type": "[H] Rental Property Service",
+        "business_unit": "HVAC - Commercial Service",
+        "revenue": 638.0,
+        "source": "Maintenance",
+        "landing": "Service",
+        "credit_via": "sold-by selling job",
+        "lead": "Marketed Lead",
+        "sold_by": "Eddie Glenn",
+        "label": "Doc and Denise Murphy"
+      },
+      {
+        "job_number": "85296578",
+        "job_type": "[H] Service Residential",
+        "business_unit": "HVAC - Residential Service",
+        "revenue": 612.0,
+        "source": "Maintenance",
+        "landing": "Service",
+        "credit_via": "sold-by selling job",
+        "lead": "Marketed Lead",
+        "sold_by": "RJ Oyanib",
+        "label": "Diana Luft"
+      },
+      {
+        "job_number": "85502797",
+        "job_type": "[H] Service Residential",
+        "business_unit": "HVAC - Residential Service",
+        "revenue": 452.02,
+        "source": "Maintenance",
+        "landing": "Service",
+        "credit_via": "sold-by selling job",
+        "lead": "Marketed Lead",
+        "sold_by": "RJ Oyanib",
+        "label": "David Russell"
+      },
+      {
+        "job_number": "85026283",
+        "job_type": "[H] Service Residential",
+        "business_unit": "HVAC - Residential Service",
+        "revenue": 419.4,
+        "source": "Maintenance",
+        "landing": "Service",
+        "credit_via": "sold-by selling job",
+        "lead": "Marketed Lead",
+        "sold_by": "Austin Baker",
+        "label": "Dustin Hoover"
+      },
+      {
+        "job_number": "85457738",
+        "job_type": "[H] Service Residential",
+        "business_unit": "HVAC - Residential Service",
+        "revenue": 409.55,
+        "source": "Maintenance",
+        "landing": "Service",
+        "credit_via": "sold-by selling job",
+        "lead": "Marketed Lead",
+        "sold_by": "Bo Sanders",
+        "label": "Joe Markley"
+      },
+      {
+        "job_number": "65761783",
+        "job_type": "[H] Service Residential",
+        "business_unit": "HVAC - Residential Service",
+        "revenue": 350.0,
+        "source": "Maintenance",
+        "landing": "Service",
+        "credit_via": "sold-by selling job",
+        "lead": "Marketed Lead",
+        "sold_by": "Jacob Hanson",
+        "label": "Dongsheng Wu"
+      },
+      {
+        "job_number": "85601463",
+        "job_type": "[H] Service Commercial",
+        "business_unit": "HVAC - Commercial Service",
+        "revenue": 291.25,
+        "source": "Maintenance",
+        "landing": "Service",
+        "credit_via": "sold-by selling job",
+        "lead": "Marketed Lead",
+        "sold_by": "Austin Baker",
+        "label": "Alabama Pediatric Dental Associates"
+      }
+    ],
+    "Service->Replacement": [
+      {
+        "job_number": "85354314",
+        "job_type": "[H] Equipment Install Residential (C)",
+        "business_unit": "HVAC - Residential Replacement",
+        "revenue": 9800.0,
+        "source": "Service",
+        "landing": "Replacement",
+        "credit_via": "lead setter job",
+        "lead": "Austin Baker",
+        "sold_by": "Justin Wagner - TECH",
+        "label": "Steve Gray"
+      }
+    ],
+    "Service->Maintenance": [
+      {
+        "job_number": "85638215",
+        "job_type": "[H] Membership Sale",
+        "business_unit": "HVAC -  Commercial Maintenance",
+        "revenue": 2745.0,
+        "source": "Service",
+        "landing": "Maintenance",
+        "credit_via": "sold-by selling job",
+        "lead": "Marketed Lead",
+        "sold_by": "Ken Wilburn",
+        "label": "EquipmentShare"
+      }
+    ],
+    "Service->IAQ": []
+  },
+  "extras": {},
+  "sums_match": true
+}
