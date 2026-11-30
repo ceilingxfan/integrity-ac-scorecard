@@ -1,0 +1,86 @@
+[
+  {
+    "job": "85395788",
+    "landing_bu": "HVAC - Residential IAQ",
+    "landing_dept": "IAQ",
+    "jgm": {
+      "revenue": 896.81,
+      "business_unit": "HVAC - Residential IAQ",
+      "sold_by": "Tony Brown",
+      "lead": "Marketed Lead",
+      "job_type": "[H] Special Project IAQ"
+    },
+    "setter": {
+      "jobGeneratedLeadSource": {
+        "jobId": null,
+        "employeeId": null
+      },
+      "origin_job_id": null
+    },
+    "sold_by_path": {
+      "createdFromEstimateId": 85368770,
+      "estimate_http_status": 200,
+      "estimate_id": 85368770,
+      "estimate_name": "Premium Option \u2013 Duct Cleaning with Elite Membership Benefits",
+      "estimate_jobId": 85331011,
+      "estimate_bu": "HVAC - Residential Service ",
+      "estimate_bu_id": 1499,
+      "estimate_status": {
+        "value": 1,
+        "name": "Sold"
+      },
+      "estimate_total": null,
+      "selling_job_number": "85331011",
+      "selling_bu_id": 1499,
+      "selling_bu": "HVAC - Residential Service ",
+      "selling_dept": "Service",
+      "selling_segment": "Residential"
+    },
+    "fail_reasons": [
+      "Lead is marketed/blank ('Marketed Lead') \u2192 no cross credit by rule",
+      "jobGeneratedLeadSource.jobId is null/missing \u2192 setter BU unrecovered \u2192 unresolved, no cross credit"
+    ]
+  },
+  {
+    "job": "85502418",
+    "landing_bu": "HVAC - Residential IAQ",
+    "landing_dept": "IAQ",
+    "jgm": {
+      "revenue": 362.5,
+      "business_unit": "HVAC - Residential IAQ",
+      "sold_by": "Tony Brown",
+      "lead": "Marketed Lead",
+      "job_type": "[H] Special Project IAQ"
+    },
+    "setter": {
+      "jobGeneratedLeadSource": {
+        "jobId": null,
+        "employeeId": null
+      },
+      "origin_job_id": null
+    },
+    "sold_by_path": {
+      "createdFromEstimateId": 66984598,
+      "estimate_http_status": 200,
+      "estimate_id": 66984598,
+      "estimate_name": "Preferred ",
+      "estimate_jobId": 66968525,
+      "estimate_bu": "HVAC - Residential Service ",
+      "estimate_bu_id": 1499,
+      "estimate_status": {
+        "value": 1,
+        "name": "Sold"
+      },
+      "estimate_total": null,
+      "selling_job_number": "66968525",
+      "selling_bu_id": 1499,
+      "selling_bu": "HVAC - Residential Service ",
+      "selling_dept": "Service",
+      "selling_segment": "Residential"
+    },
+    "fail_reasons": [
+      "Lead is marketed/blank ('Marketed Lead') \u2192 no cross credit by rule",
+      "jobGeneratedLeadSource.jobId is null/missing \u2192 setter BU unrecovered \u2192 unresolved, no cross credit"
+    ]
+  }
+]
