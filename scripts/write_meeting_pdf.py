@@ -58,6 +58,7 @@ def _pdf_text(value: str) -> str:
         .replace("\u201d", '"')
         .replace("\u00b7", "|")
         .replace("\u2022", "*")
+        .replace("\u2192", "->")
     )
 
 
@@ -449,8 +450,8 @@ def _draw_contribution_banner(pdf: FPDF, departments: dict[str, Any], *, y: floa
     pdf.cell(
         0,
         3.2,
-        "Lead: Repl/IAQ tech leads → setter job BU (jobGeneratedLeadSource). "
-        "Sold By: other BUs → selling job BU (createdFromEstimateId). "
+        "Lead: Repl/IAQ tech leads -> setter job BU (jobGeneratedLeadSource). "
+        "Sold By: other BUs -> selling job BU (createdFromEstimateId). "
         "Marketed Lead stays on landing. Extra credit - dept revenue still BU Total.",
     )
     pdf.set_xy(16, y + 11)

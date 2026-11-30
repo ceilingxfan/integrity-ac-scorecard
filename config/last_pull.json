@@ -23,11 +23,11 @@
     "replacement_paid_addons": 2,
     "departments": {
       "source": "business unit performance total revenue",
-      "total_revenue": 314013.2,
+      "total_revenue": 313989.2,
       "total_completed_revenue": 296729.21,
       "total_jobs": 466,
       "labor_note": "Labor $ = TotalCosts - Material/PO costs on completed JGM jobs. OT hrs proxy = Paid hours - Worked hours (payroll OT API not available).",
-      "contribution_note": "Cross-dept contribution (extra credit only \u2014 ST dept revenue stays BU Total). Replacement/IAQ: LeadGeneratedFromSourceTech identifies the lead; Marketed Lead stays on the landing dept with no cross credit. Tech leads credit the department of the setter job's business unit (JPM jobGeneratedLeadSource.jobId \u2192 origin BU), not Dim_Technician roster home. Unresolved setter-BU rows are reported separately (no silent roster fallback). Other BUs: Sold By else lead via tech roster.",
+      "contribution_note": "Cross-dept contribution (extra credit only \u2014 ST dept revenue stays BU Total). Replacement/IAQ: LeadGeneratedFromSourceTech identifies the lead; Marketed Lead stays on the landing dept with no cross credit. Tech leads credit the department of the setter job's business unit (JPM jobGeneratedLeadSource.jobId \u2192 origin BU), not Dim_Technician roster home. Other BUs: Sold By credits the selling job's business unit (createdFromEstimateId \u2192 estimate.jobId \u2192 origin BU), not roster home. Unresolved setter/selling-job BU rows are reported separately (no silent roster fallback).",
       "marketed_lead_revenue": 176411.03,
       "marketed_lead_jobs": 20,
       "marketed_lead_by_landing": {
@@ -46,6 +46,11 @@
             "reason": "setter job BU not recovered from jobGeneratedLeadSource"
           }
         ]
+      },
+      "unresolved_sold_by_setter_bu": {
+        "jobs": 0,
+        "revenue": 0.0,
+        "detail": []
       },
       "departments": [
         {
@@ -150,13 +155,8 @@
               "revenue": 13000.0
             }
           ],
-          "generated_for_others": [
-            {
-              "department": "Service",
-              "revenue": 1955.98
-            }
-          ],
-          "generated_elsewhere_revenue": 1955.98,
+          "generated_for_others": [],
+          "generated_elsewhere_revenue": 0.0,
           "generated_in_home_revenue": 0.0
         },
         {
@@ -272,17 +272,17 @@
             }
           ],
           "generated_elsewhere_revenue": 12545.0,
-          "generated_in_home_revenue": 27864.49
+          "generated_in_home_revenue": 22236.09
         },
         {
           "name": "Maintenance",
-          "revenue": 37770.31,
+          "revenue": 37746.31,
           "completed_revenue": 26473.3,
           "adjustment_revenue": 0.01,
-          "non_job_revenue": 11297.0,
+          "non_job_revenue": 11273.0,
           "jobs": 226,
           "share_pct": 12.0,
-          "avg_ticket": 167.13,
+          "avg_ticket": 167.02,
           "total_costs": 23859.25,
           "material_costs": 1611.4,
           "labor_cost": 22247.85,
@@ -299,9 +299,9 @@
             },
             {
               "name": "Commercial",
-              "revenue": 6495.51,
+              "revenue": 6471.51,
               "jobs": 14,
-              "avg_ticket": 463.97
+              "avg_ticket": 462.25
             }
           ],
           "business_units": [
@@ -313,9 +313,9 @@
             },
             {
               "name": "HVAC -  Commercial Maintenance",
-              "revenue": 6495.51,
+              "revenue": 6471.51,
               "jobs": 14,
-              "avg_ticket": 463.97
+              "avg_ticket": 462.25
             }
           ],
           "top_jobs": [
@@ -383,10 +383,10 @@
             },
             {
               "department": "Service",
-              "revenue": 4654.75
+              "revenue": 12239.13
             }
           ],
-          "generated_elsewhere_revenue": 37267.75,
+          "generated_elsewhere_revenue": 44852.13,
           "generated_in_home_revenue": 0.0
         },
         {
