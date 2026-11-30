@@ -1,4 +1,4 @@
-"""Verify LeadGeneratedFromSourceTech contribution — no email, no writes."""
+"""Verify setter-job BU contribution rule — no email, no writes."""
 
 from __future__ import annotations
 
@@ -9,10 +9,15 @@ from kpi_dashboard.departments import (
     _as_float,
     _col_index,
     classify_bu,
+    is_marketed_or_blank_lead,
     load_tech_home_departments,
     resolve_tech_department,
 )
-from kpi_dashboard.fetch_live import STClient, fetch_jgm
+from kpi_dashboard.fetch_live import (
+    STClient,
+    fetch_jgm,
+    fetch_lead_setter_departments,
+)
 
 
 def money(x: float) -> str:
@@ -24,9 +29,11 @@ def main() -> None:
     client = STClient()
     client.authenticate()
     columns, rows = fetch_jgm(client, date(2026, 11, 1), as_of)
+    setter_map = fetch_lead_setter_departments(client, columns, rows)
 
     rev_i = _col_index(columns, {"total revenue", "totalrevenue", "jobs total revenue"})
     bu_i = _col_index(columns, {"job business unit", "jobbusinessunit", "business unit"})
+    num_i = _col_index(columns, {"job number", "jobnumber"})
     sold_i = _col_index(columns, {"sold by", "soldby"})
     lead_i = _col_index(
         columns,
@@ -34,12 +41,12 @@ def main() -> None:
     )
     tech_map = load_tech_home_departments()
 
-    old_svc_repl = 0.0
-    new_svc_repl = 0.0
-    marketed_lead_repl = 0.0
-    unassigned_repl_new = 0.0
-    lead_name_totals: dict[str, float] = defaultdict(float)
-    lead_dept_totals: dict[str, float] = defaultdict(float)
+    flows_old: dict[tuple[str, str], float] = defaultdict(float)
+    flows_new: dict[tuple[str, str], float] = defaultdict(float)
+    marketed_repl = 0.0
+    marketed_iaq = 0.0
+    unresolved = 0.0
+    unresolved_jobs: list[str] = []
 
     for row in rows:
         bu = str(row[bu_i]) if bu_i is not None else ""
@@ -49,44 +56,57 @@ def main() -> None:
             continue
         sold = str(row[sold_i]) if sold_i is not None else ""
         lead = str(row[lead_i]) if lead_i is not None else ""
+        job = str(row[num_i]) if num_i is not None else ""
 
-        if landing == "Replacement":
-            lead_norm = " ".join(lead.strip().lower().split())
-            lead_name_totals[lead_norm or "(blank)"] += rev
-            ld = resolve_tech_department(lead, tech_map) or "(unassigned)"
-            lead_dept_totals[ld] += rev
-            if "marketed" in lead_norm:
-                marketed_lead_repl += rev
-            if not resolve_tech_department(lead or sold, tech_map):
-                unassigned_repl_new += rev
-
-        old_src = resolve_tech_department(sold or lead, tech_map)
-        if old_src == "Service" and landing == "Replacement":
-            old_svc_repl += rev
-
+        # Old roster rule (lead-first for Repl/IAQ)
         if landing in {"Replacement", "IAQ"}:
-            new_src = resolve_tech_department(lead or sold, tech_map)
+            old_src = resolve_tech_department(lead or sold, tech_map)
         else:
-            new_src = resolve_tech_department(sold or lead, tech_map)
-        if new_src == "Service" and landing == "Replacement":
-            new_svc_repl += rev
+            old_src = resolve_tech_department(sold or lead, tech_map)
+        if old_src:
+            flows_old[(old_src, landing)] += rev
 
-    print("OLD sold_else_lead Service->Replacement:", money(old_svc_repl))
-    print("NEW lead_for_repl_iaq Service->Replacement:", money(new_svc_repl))
-    print("Replacement Lead=Marketed Lead revenue:", money(marketed_lead_repl))
-    print(
-        "Replacement unassigned under NEW (lead|sold not on roster):",
-        money(unassigned_repl_new),
-    )
+        # New setter-BU rule
+        if landing in {"Replacement", "IAQ"}:
+            if is_marketed_or_blank_lead(lead):
+                if landing == "Replacement":
+                    marketed_repl += rev
+                else:
+                    marketed_iaq += rev
+                continue
+            new_src = setter_map.get(job) or ""
+            if not new_src:
+                unresolved += rev
+                unresolved_jobs.append(f"#{job} {landing} ${rev:,.2f} lead={lead}")
+                continue
+        else:
+            source_name = sold or lead
+            if is_marketed_or_blank_lead(source_name):
+                continue
+            new_src = resolve_tech_department(source_name, tech_map)
+        if new_src:
+            flows_new[(new_src, landing)] += rev
+
+    print("=== OLD roster (lead-first Repl/IAQ) cross flows ===")
+    for (s, d), a in sorted(flows_old.items(), key=lambda x: -x[1]):
+        if s != d:
+            print(f"  {s}->{d}: {money(a)}")
     print()
-    print("Replacement by lead dept:")
-    for k, v in sorted(lead_dept_totals.items(), key=lambda x: -x[1]):
-        print(f"  {k}: {money(v)}")
+    print("=== NEW setter-job BU rule cross flows ===")
+    for (s, d), a in sorted(flows_new.items(), key=lambda x: -x[1]):
+        if s != d:
+            print(f"  {s}->{d}: {money(a)}")
     print()
-    print("Top Replacement lead names:")
-    for k, v in sorted(lead_name_totals.items(), key=lambda x: -x[1])[:15]:
-        mapped = resolve_tech_department(k, tech_map) or "(unassigned)"
-        print(f"  {k!r} -> {mapped}: {money(v)}")
+    print(f"Service->Replacement OLD: {money(flows_old.get(('Service', 'Replacement'), 0))}")
+    print(f"Service->Replacement NEW: {money(flows_new.get(('Service', 'Replacement'), 0))}")
+    print(f"Maint->Replacement OLD: {money(flows_old.get(('Maintenance', 'Replacement'), 0))}")
+    print(f"Maint->Replacement NEW: {money(flows_new.get(('Maintenance', 'Replacement'), 0))}")
+    print(f"Replacement Marketed Lead (no cross credit): {money(marketed_repl)}")
+    print(f"IAQ Marketed Lead (no cross credit): {money(marketed_iaq)}")
+    print(f"Unresolved lead-setter BU: {money(unresolved)}")
+    for line in unresolved_jobs:
+        print(f"  {line}")
+    print(f"setter_map resolved: {setter_map}")
 
 
 if __name__ == "__main__":

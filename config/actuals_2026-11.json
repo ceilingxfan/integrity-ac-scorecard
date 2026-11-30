@@ -27,7 +27,26 @@
       "total_completed_revenue": 296729.21,
       "total_jobs": 466,
       "labor_note": "Labor $ = TotalCosts - Material/PO costs on completed JGM jobs. OT hrs proxy = Paid hours - Worked hours (payroll OT API not available).",
-      "contribution_note": "Cross-dept contribution credits the generating tech's home department vs the job's business-unit department. For Replacement/IAQ landings this uses LeadGeneratedFromSourceTech (turnover), else Sold By; other BUs use Sold By else lead. Extra credit only \u2014 ST department revenue is still BU Total Revenue.",
+      "contribution_note": "Cross-dept contribution (extra credit only \u2014 ST dept revenue stays BU Total). Replacement/IAQ: LeadGeneratedFromSourceTech identifies the lead; Marketed Lead stays on the landing dept with no cross credit. Tech leads credit the department of the setter job's business unit (JPM jobGeneratedLeadSource.jobId \u2192 origin BU), not Dim_Technician roster home. Unresolved setter-BU rows are reported separately (no silent roster fallback). Other BUs: Sold By else lead via tech roster.",
+      "marketed_lead_revenue": 176411.03,
+      "marketed_lead_jobs": 20,
+      "marketed_lead_by_landing": {
+        "IAQ": 39048.83,
+        "Replacement": 137362.2
+      },
+      "unresolved_lead_setter_bu": {
+        "jobs": 1,
+        "revenue": 2100.0,
+        "detail": [
+          {
+            "job_number": "85165574",
+            "landing_department": "IAQ",
+            "lead": "Eddie Glenn",
+            "revenue": 2100.0,
+            "reason": "setter job BU not recovered from jobGeneratedLeadSource"
+          }
+        ]
+      },
       "departments": [
         {
           "name": "Replacement",
@@ -245,18 +264,14 @@
           "generated_for_others": [
             {
               "department": "Replacement",
-              "revenue": 22800.0
+              "revenue": 9800.0
             },
             {
               "department": "Maintenance",
               "revenue": 2745.0
-            },
-            {
-              "department": "IAQ",
-              "revenue": 2100.0
             }
           ],
-          "generated_elsewhere_revenue": 27645.0,
+          "generated_elsewhere_revenue": 12545.0,
           "generated_in_home_revenue": 27864.49
         },
         {
@@ -364,14 +379,14 @@
           "generated_for_others": [
             {
               "department": "Replacement",
-              "revenue": 19613.0
+              "revenue": 32613.0
             },
             {
               "department": "Service",
               "revenue": 4654.75
             }
           ],
-          "generated_elsewhere_revenue": 24267.75,
+          "generated_elsewhere_revenue": 37267.75,
           "generated_in_home_revenue": 0.0
         },
         {

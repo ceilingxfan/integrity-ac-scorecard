@@ -92,6 +92,14 @@ def resolve_tech_department(name: str, tech_map: dict[str, str]) -> str:
     return ""
 
 
+def is_marketed_or_blank_lead(name: str) -> bool:
+    """True when Lead is blank/placeholder or Marketed Lead (no tech turnover)."""
+    norm = " ".join(str(name or "").strip().lower().split())
+    if not norm or norm in {"nan", "none", "-", "n/a"}:
+        return True
+    return "marketed" in norm
+
+
 def _empty_segment() -> dict[str, Any]:
     return {
         "revenue": 0.0,
@@ -206,8 +214,20 @@ def enrich_departments_from_jgm(
     departments: dict[str, Any],
     columns: list[str],
     rows: list[list[Any]],
+    *,
+    setter_dept_by_job: dict[str, str] | None = None,
 ) -> dict[str, Any]:
-    """Add labor/OT proxies, top jobs, and sold/lead cross-department credits from JGM."""
+    """Add labor/OT proxies, top jobs, and sold/lead cross-department credits from JGM.
+
+    Cross-dept rule (Amblin-confirmed):
+    - Replacement/IAQ landings: LeadGeneratedFromSourceTech identifies the lead.
+      Marketed Lead / blank → no cross credit (stays on landing dept).
+      Tech lead → credit the department of the *setter job's business unit*
+      (JPM jobGeneratedLeadSource.jobId → origin job BU), NOT Dim_Technician
+      roster home and NOT the landing job's BU.
+      If the setter job BU cannot be recovered, count as unresolved (no roster fallback).
+    - Other landings: Sold By else lead, mapped via tech roster home (unchanged).
+    """
     rev_i = _col_index(columns, {"total revenue", "totalrevenue", "jobs total revenue"})
     cost_i = _col_index(columns, {"total costs", "totalcosts"})
     mat_i = _col_index(
@@ -229,6 +249,7 @@ def enrich_departments_from_jgm(
     )
 
     tech_map = load_tech_home_departments()
+    setter_map = setter_dept_by_job or {}
     buckets: dict[str, dict[str, Any]] = departments.get("departments") or {}
     if isinstance(buckets, list):
         # already finalized list — shouldn't happen for enrich input
@@ -236,6 +257,11 @@ def enrich_departments_from_jgm(
 
     sample_jobs: dict[str, list[dict[str, Any]]] = {name: [] for name in DEPARTMENT_ORDER}
     generated: dict[str, dict[str, float]] = {name: {} for name in DEPARTMENT_ORDER}
+    marketed_lead_revenue = 0.0
+    marketed_lead_jobs = 0
+    marketed_by_landing: dict[str, float] = {}
+    unresolved_jobs: list[dict[str, Any]] = []
+    unresolved_revenue = 0.0
 
     for row in rows:
         rev = _as_float(row[rev_i]) if rev_i is not None and rev_i < len(row) else 0.0
@@ -271,18 +297,40 @@ def enrich_departments_from_jgm(
         )
 
         # Cross-department contribution (turnover / generation credit).
-        # Replacement & IAQ jobs are almost always Sold By Brian/Justin even when a
-        # service or maintenance tech set the turnover — so for those landings prefer
-        # LeadGeneratedFromSourceTech, then fall back to Sold By. Other BUs still
-        # prefer Sold By, then lead.
         if landing_dept in {"Replacement", "IAQ"}:
-            source_name = lead or sold_by
+            if is_marketed_or_blank_lead(lead):
+                if rev > 0.01:
+                    marketed_lead_revenue += rev
+                    marketed_lead_jobs += 1
+                    marketed_by_landing[landing_dept] = float(
+                        marketed_by_landing.get(landing_dept) or 0
+                    ) + rev
+                continue
+            # Tech lead: credit setter job's BU department (not roster home).
+            source_dept = setter_map.get(job_number) or ""
+            if not source_dept:
+                if rev > 0.01:
+                    unresolved_revenue += rev
+                    unresolved_jobs.append(
+                        {
+                            "job_number": job_number,
+                            "landing_department": landing_dept,
+                            "lead": lead,
+                            "revenue": round(rev, 2),
+                            "reason": "setter job BU not recovered from jobGeneratedLeadSource",
+                        }
+                    )
+                continue
         else:
             source_name = sold_by or lead
-        source_dept = resolve_tech_department(source_name, tech_map)
+            if is_marketed_or_blank_lead(source_name):
+                continue
+            source_dept = resolve_tech_department(source_name, tech_map)
         if source_dept and rev > 0.01:
             generated.setdefault(source_dept, {})
-            generated[source_dept][landing_dept] = float(generated[source_dept].get(landing_dept) or 0) + rev
+            generated[source_dept][landing_dept] = float(
+                generated[source_dept].get(landing_dept) or 0
+            ) + rev
 
     out_depts: list[dict[str, Any]] = []
     total_revenue = float(departments.get("total_revenue") or 0)
@@ -385,11 +433,23 @@ def enrich_departments_from_jgm(
             "OT hrs proxy = Paid hours - Worked hours (payroll OT API not available)."
         ),
         "contribution_note": (
-            "Cross-dept contribution credits the generating tech's home department vs "
-            "the job's business-unit department. For Replacement/IAQ landings this uses "
-            "LeadGeneratedFromSourceTech (turnover), else Sold By; other BUs use Sold By "
-            "else lead. Extra credit only — ST department revenue is still BU Total Revenue."
+            "Cross-dept contribution (extra credit only — ST dept revenue stays BU Total). "
+            "Replacement/IAQ: LeadGeneratedFromSourceTech identifies the lead; Marketed Lead "
+            "stays on the landing dept with no cross credit. Tech leads credit the department "
+            "of the setter job's business unit (JPM jobGeneratedLeadSource.jobId → origin BU), "
+            "not Dim_Technician roster home. Unresolved setter-BU rows are reported separately "
+            "(no silent roster fallback). Other BUs: Sold By else lead via tech roster."
         ),
+        "marketed_lead_revenue": round(marketed_lead_revenue, 2),
+        "marketed_lead_jobs": marketed_lead_jobs,
+        "marketed_lead_by_landing": {
+            k: round(v, 2) for k, v in sorted(marketed_by_landing.items())
+        },
+        "unresolved_lead_setter_bu": {
+            "jobs": len(unresolved_jobs),
+            "revenue": round(unresolved_revenue, 2),
+            "detail": unresolved_jobs,
+        },
         "departments": out_depts,
     }
 
@@ -408,6 +468,7 @@ def summarize_departments(
     worked_index: int | None = None,
     sold_index: int | None = None,
     lead_index: int | None = None,
+    setter_dept_by_job: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """Fallback: aggregate completed-job revenue/jobs by department from JGM only."""
     departments = {name: _empty_dept() for name in DEPARTMENT_ORDER}
@@ -437,4 +498,6 @@ def summarize_departments(
         "total_jobs": total_jobs,
         "departments": departments,
     }
-    return enrich_departments_from_jgm(base, columns, rows)
+    return enrich_departments_from_jgm(
+        base, columns, rows, setter_dept_by_job=setter_dept_by_job
+    )

@@ -449,9 +449,9 @@ def _draw_contribution_banner(pdf: FPDF, departments: dict[str, Any], *, y: floa
     pdf.cell(
         0,
         3.2,
-        "Turnover/lead credit: Replacement & IAQ use LeadGeneratedFromSourceTech "
-        "(else Sold By); other BUs use Sold By (else lead). Extra credit - dept revenue "
-        "still BU Total Revenue.",
+        "Turnover/lead credit: Repl/IAQ tech leads credit setter job BU dept "
+        "(jobGeneratedLeadSource); Marketed Lead stays on landing (no cross credit). "
+        "Extra credit - dept revenue still BU Total Revenue.",
     )
     if flows:
         pdf.set_xy(16, y + 11)

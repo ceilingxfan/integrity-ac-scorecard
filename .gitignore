@@ -1,0 +1,14 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.streamlit/secrets.toml
+config/google_client_secret.json
+config/google_token.json
+config/email_token_cache.json
+logs/
+.DS_Store
+*.xlsx
+~$*
