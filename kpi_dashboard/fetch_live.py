@@ -524,11 +524,11 @@ def fetch_sold_by_departments(
 
     Resolves:
     - Non-Replacement/IAQ rows with a non-blank Sold By (primary Sold By path).
-    - Replacement/IAQ rows that are Marketed Lead / blank lead, or any
-      Replacement/IAQ row with a non-blank Sold By (fallback when setter BU is
-      missing). Path: landing → createdFromEstimateId → estimate.jobId →
-      selling job BU → classify_bu. Jobs whose selling job BU cannot be
-      recovered are omitted (enrich reports them as unresolved / marketed).
+    - Replacement/IAQ rows that are Marketed Lead / blank lead (sold-by origin
+      credits selling-job BU). Tech-lead Replacement/IAQ rows are not resolved
+      here — they use the setter-job BU path only. Path: landing ->
+      createdFromEstimateId -> estimate.jobId -> selling job BU -> classify_bu.
+      Jobs whose selling job BU cannot be recovered are omitted.
     """
     from kpi_dashboard.departments import (
         _as_float,
@@ -558,9 +558,8 @@ def fetch_sold_by_departments(
         sold_by = str(row[sold_i]) if sold_i < len(row) else ""
         lead = str(row[lead_i]) if lead_i is not None and lead_i < len(row) else ""
         if landing in {"Replacement", "IAQ"}:
-            # Marketed/blank lead always needs sold-by origin; tech leads with a
-            # Sold By also resolve so enrich can fall back if setter BU is missing.
-            if not is_marketed_or_blank_lead(lead) and is_marketed_or_blank_lead(sold_by):
+            # Only Marketed/blank lead uses sold-by origin for Repl/IAQ.
+            if not is_marketed_or_blank_lead(lead):
                 continue
         elif is_marketed_or_blank_lead(sold_by):
             continue

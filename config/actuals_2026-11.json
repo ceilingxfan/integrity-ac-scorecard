@@ -27,7 +27,7 @@
       "total_completed_revenue": 296729.21,
       "total_jobs": 470,
       "labor_note": "Labor $ = TotalCosts - Material/PO costs on completed JGM jobs. OT hrs proxy = Paid hours - Worked hours (payroll OT API not available).",
-      "contribution_note": "Cross-dept contribution (extra credit only - ST dept revenue stays BU Total). Replacement/IAQ: tech leads credit the setter job's business unit (JPM jobGeneratedLeadSource.jobId -> origin BU), not Dim_Technician roster home. Marketed Lead / blank lead (or missing setter) with a sold-by selling-job BU in a different department credits that origin dept (createdFromEstimateId -> estimate.jobId -> origin BU). Pure Marketed Lead with no sold-by origin stays on the landing dept with no cross credit. Other BUs: Sold By credits the selling job's business unit the same way. Unresolved setter/selling-job BU rows are reported separately (no silent roster fallback).",
+      "contribution_note": "Cross-dept contribution (extra credit only - ST dept revenue stays BU Total). Replacement/IAQ: tech leads credit the setter job's business unit (JPM jobGeneratedLeadSource.jobId -> origin BU), not Dim_Technician roster home; missing setter stays unresolved (no sold-by fallback). Marketed Lead / blank lead with a sold-by selling-job BU in a different department credits that origin dept (createdFromEstimateId -> estimate.jobId -> origin BU). Pure Marketed Lead with no sold-by origin stays on the landing dept with no cross credit. Other BUs: Sold By credits the selling job's business unit the same way. Unresolved setter/selling-job BU rows are reported separately (no silent roster fallback).",
       "marketed_lead_revenue": 1653.0,
       "marketed_lead_jobs": 1,
       "marketed_lead_by_landing": {

@@ -225,12 +225,11 @@ def enrich_departments_from_jgm(
       Tech lead → credit the department of the *setter job's business unit*
       (JPM jobGeneratedLeadSource.jobId → origin job BU), NOT Dim_Technician
       roster home and NOT the landing job's BU.
-      Marketed Lead / blank lead, OR tech lead whose setter job BU is missing:
-      if sold-by selling-job BU (createdFromEstimateId → estimate.jobId → origin BU)
-      resolves to a *different* department than landing, credit that origin dept.
-      Pure Marketed Lead with no sold-by origin → no cross credit (stays on landing).
-      Unresolved tech-lead setter (and no differing sold-by origin) → unresolved
-      (no roster fallback).
+      Missing setter BU → unresolved (no sold-by fallback, no roster fallback).
+      Marketed Lead / blank lead: if sold-by selling-job BU
+      (createdFromEstimateId → estimate.jobId → origin BU) resolves to a
+      *different* department than landing, credit that origin dept. Pure Marketed
+      Lead with no sold-by origin → no cross credit (stays on landing).
     - Other landings: Sold By credits the department of the *selling job's business unit*
       (createdFromEstimateId → estimate.jobId → selling job BU), NOT roster home
       and NOT the landing job's BU. Unresolved selling-job BU → no roster fallback.
@@ -308,17 +307,12 @@ def enrich_departments_from_jgm(
         # Cross-department contribution (turnover / generation credit).
         source_dept = ""
         if landing_dept in {"Replacement", "IAQ"}:
-            marketed_lead = is_marketed_or_blank_lead(lead)
-            if not marketed_lead:
-                # Tech lead: prefer setter job's BU department (not roster home).
-                source_dept = setter_map.get(job_number) or ""
-            if not source_dept:
-                # Marketed/blank lead, or missing setter: sold-by selling-job BU
-                # counts when it differs from the landing department.
+            if is_marketed_or_blank_lead(lead):
+                # Marketed/blank lead: sold-by selling-job BU when it differs.
                 sold_dept = sold_map.get(job_number) or ""
                 if sold_dept and sold_dept != landing_dept:
                     source_dept = sold_dept
-                elif marketed_lead:
+                else:
                     if rev > 0.01:
                         marketed_lead_revenue += rev
                         marketed_lead_jobs += 1
@@ -326,7 +320,10 @@ def enrich_departments_from_jgm(
                             marketed_by_landing.get(landing_dept) or 0
                         ) + rev
                     continue
-                else:
+            else:
+                # Tech lead: setter job's BU only (no sold-by fallback).
+                source_dept = setter_map.get(job_number) or ""
+                if not source_dept:
                     if rev > 0.01:
                         unresolved_revenue += rev
                         unresolved_jobs.append(
@@ -337,8 +334,7 @@ def enrich_departments_from_jgm(
                                 "revenue": round(rev, 2),
                                 "reason": (
                                     "setter job BU not recovered from "
-                                    "jobGeneratedLeadSource (no differing "
-                                    "sold-by selling-job BU either)"
+                                    "jobGeneratedLeadSource"
                                 ),
                             }
                         )
@@ -474,8 +470,9 @@ def enrich_departments_from_jgm(
             "Cross-dept contribution (extra credit only - ST dept revenue stays BU Total). "
             "Replacement/IAQ: tech leads credit the setter job's business unit "
             "(JPM jobGeneratedLeadSource.jobId -> origin BU), not Dim_Technician roster home. "
-            "Marketed Lead / blank lead (or missing setter) with a sold-by selling-job BU "
-            "in a different department credits that origin dept "
+            "missing setter stays unresolved (no sold-by fallback). "
+            "Marketed Lead / blank lead with a sold-by selling-job BU in a different "
+            "department credits that origin dept "
             "(createdFromEstimateId -> estimate.jobId -> origin BU). Pure Marketed Lead with "
             "no sold-by origin stays on the landing dept with no cross credit. Other BUs: "
             "Sold By credits the selling job's business unit the same way. Unresolved "

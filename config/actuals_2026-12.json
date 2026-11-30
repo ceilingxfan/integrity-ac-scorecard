@@ -1,0 +1,391 @@
+{
+  "as_of": "2026-12-01",
+  "metrics": {
+    "revenue_mtd": 0.0,
+    "memberships_sold": 0,
+    "reviews": 0,
+    "replacement_volume": 0,
+    "total_jobs": 0,
+    "lead_jobs": 0
+  },
+  "detail": {
+    "jgm_jobs": 0,
+    "tech_jobs": 0,
+    "excluded_install_jobs": 0,
+    "excluded_sales_jobs": 0,
+    "excluded_iaq_jobs": 0,
+    "sales_bu_jobs": 0,
+    "lead_jobs": 0,
+    "membership_sale_jobs": 0,
+    "replacement_jobs": 0,
+    "replacement_revenue": 0.0,
+    "replacement_equipment": 0,
+    "replacement_paid_addons": 0,
+    "reviews": {
+      "ok": true,
+      "count": 0,
+      "source": "manual - December MTD preview (calendar still Nov 30; zeros pending Dec 1 pull)",
+      "updated": "2026-12-01"
+    },
+    "departments": {
+      "source": "December board preview - zeros (calendar still Nov 30)",
+      "total_revenue": 0.0,
+      "total_completed_revenue": 0.0,
+      "total_jobs": 0,
+      "labor_note": "Labor $ = TotalCosts - Material/PO costs on completed JGM jobs. OT hrs proxy = Paid hours - Worked hours (payroll OT API not available).",
+      "contribution_note": "Cross-dept contribution (extra credit only - ST dept revenue stays BU Total).",
+      "marketed_lead_revenue": 0.0,
+      "marketed_lead_jobs": 0,
+      "marketed_lead_by_landing": {},
+      "unresolved_lead_setter_bu": {
+        "jobs": 0,
+        "revenue": 0.0,
+        "detail": []
+      },
+      "unresolved_sold_by_setter_bu": {
+        "jobs": 0,
+        "revenue": 0.0,
+        "detail": []
+      },
+      "departments": [
+        {
+          "revenue": 0.0,
+          "completed_revenue": 0.0,
+          "adjustment_revenue": 0.0,
+          "non_job_revenue": 0.0,
+          "jobs": 0,
+          "share_pct": 0.0,
+          "avg_ticket": 0.0,
+          "total_costs": 0.0,
+          "material_costs": 0.0,
+          "labor_cost": 0.0,
+          "labor_pct_of_revenue": 0.0,
+          "paid_hours": 0.0,
+          "worked_hours": 0.0,
+          "ot_hours_proxy": 0.0,
+          "segments": [
+            {
+              "name": "Residential",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
+            },
+            {
+              "name": "Commercial",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
+            },
+            {
+              "name": "Other",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
+            }
+          ],
+          "business_units": [],
+          "generated_for_others": [],
+          "generated_elsewhere_revenue": 0.0,
+          "generated_in_home_revenue": 0.0,
+          "name": "Replacement"
+        },
+        {
+          "revenue": 0.0,
+          "completed_revenue": 0.0,
+          "adjustment_revenue": 0.0,
+          "non_job_revenue": 0.0,
+          "jobs": 0,
+          "share_pct": 0.0,
+          "avg_ticket": 0.0,
+          "total_costs": 0.0,
+          "material_costs": 0.0,
+          "labor_cost": 0.0,
+          "labor_pct_of_revenue": 0.0,
+          "paid_hours": 0.0,
+          "worked_hours": 0.0,
+          "ot_hours_proxy": 0.0,
+          "segments": [
+            {
+              "name": "Residential",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
+            },
+            {
+              "name": "Commercial",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
+            },
+            {
+              "name": "Other",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
+            }
+          ],
+          "business_units": [],
+          "generated_for_others": [],
+          "generated_elsewhere_revenue": 0.0,
+          "generated_in_home_revenue": 0.0,
+          "name": "Service"
+        },
+        {
+          "revenue": 0.0,
+          "completed_revenue": 0.0,
+          "adjustment_revenue": 0.0,
+          "non_job_revenue": 0.0,
+          "jobs": 0,
+          "share_pct": 0.0,
+          "avg_ticket": 0.0,
+          "total_costs": 0.0,
+          "material_costs": 0.0,
+          "labor_cost": 0.0,
+          "labor_pct_of_revenue": 0.0,
+          "paid_hours": 0.0,
+          "worked_hours": 0.0,
+          "ot_hours_proxy": 0.0,
+          "segments": [
+            {
+              "name": "Residential",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
+            },
+            {
+              "name": "Commercial",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
+            },
+            {
+              "name": "Other",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
+            }
+          ],
+          "business_units": [],
+          "generated_for_others": [],
+          "generated_elsewhere_revenue": 0.0,
+          "generated_in_home_revenue": 0.0,
+          "name": "Maintenance"
+        },
+        {
+          "revenue": 0.0,
+          "completed_revenue": 0.0,
+          "adjustment_revenue": 0.0,
+          "non_job_revenue": 0.0,
+          "jobs": 0,
+          "share_pct": 0.0,
+          "avg_ticket": 0.0,
+          "total_costs": 0.0,
+          "material_costs": 0.0,
+          "labor_cost": 0.0,
+          "labor_pct_of_revenue": 0.0,
+          "paid_hours": 0.0,
+          "worked_hours": 0.0,
+          "ot_hours_proxy": 0.0,
+          "segments": [
+            {
+              "name": "Residential",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
+            },
+            {
+              "name": "Commercial",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
+            },
+            {
+              "name": "Other",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
+            }
+          ],
+          "business_units": [],
+          "generated_for_others": [],
+          "generated_elsewhere_revenue": 0.0,
+          "generated_in_home_revenue": 0.0,
+          "name": "IAQ"
+        },
+        {
+          "revenue": 0.0,
+          "completed_revenue": 0.0,
+          "adjustment_revenue": 0.0,
+          "non_job_revenue": 0.0,
+          "jobs": 0,
+          "share_pct": 0.0,
+          "avg_ticket": 0.0,
+          "total_costs": 0.0,
+          "material_costs": 0.0,
+          "labor_cost": 0.0,
+          "labor_pct_of_revenue": 0.0,
+          "paid_hours": 0.0,
+          "worked_hours": 0.0,
+          "ot_hours_proxy": 0.0,
+          "segments": [
+            {
+              "name": "Residential",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
+            },
+            {
+              "name": "Commercial",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
+            },
+            {
+              "name": "Other",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
+            }
+          ],
+          "business_units": [],
+          "generated_for_others": [],
+          "generated_elsewhere_revenue": 0.0,
+          "generated_in_home_revenue": 0.0,
+          "name": "Sales"
+        },
+        {
+          "revenue": 0.0,
+          "completed_revenue": 0.0,
+          "adjustment_revenue": 0.0,
+          "non_job_revenue": 0.0,
+          "jobs": 0,
+          "share_pct": 0.0,
+          "avg_ticket": 0.0,
+          "total_costs": 0.0,
+          "material_costs": 0.0,
+          "labor_cost": 0.0,
+          "labor_pct_of_revenue": 0.0,
+          "paid_hours": 0.0,
+          "worked_hours": 0.0,
+          "ot_hours_proxy": 0.0,
+          "segments": [
+            {
+              "name": "Residential",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
+            },
+            {
+              "name": "Commercial",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
+            },
+            {
+              "name": "Other",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
+            }
+          ],
+          "business_units": [],
+          "generated_for_others": [],
+          "generated_elsewhere_revenue": 0.0,
+          "generated_in_home_revenue": 0.0,
+          "name": "Other"
+        }
+      ]
+    }
+  },
+  "notes": "December 2026 board preview - metrics at zero because calendar date is still 2026-11-30; live Dec MTD pull starts Dec 1."
+}

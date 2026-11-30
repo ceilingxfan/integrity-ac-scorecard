@@ -1,38 +1,42 @@
 {
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-01",
   "metrics": {
-    "revenue_mtd": 296729.21,
-    "memberships_sold": 24,
-    "reviews": 16,
-    "replacement_volume": 12,
-    "total_jobs": 363,
-    "lead_jobs": 434
+    "revenue_mtd": 0.0,
+    "memberships_sold": 0,
+    "reviews": 0,
+    "replacement_volume": 0,
+    "total_jobs": 0,
+    "lead_jobs": 0
   },
   "detail": {
-    "jgm_jobs": 466,
-    "tech_jobs": 363,
-    "excluded_install_jobs": 58,
-    "excluded_sales_jobs": 32,
-    "excluded_iaq_jobs": 13,
-    "sales_bu_jobs": 32,
-    "lead_jobs": 434,
-    "membership_sale_jobs": 3,
-    "replacement_jobs": 12,
-    "replacement_revenue": 178122.2,
-    "replacement_equipment": 10,
-    "replacement_paid_addons": 2,
+    "jgm_jobs": 0,
+    "tech_jobs": 0,
+    "excluded_install_jobs": 0,
+    "excluded_sales_jobs": 0,
+    "excluded_iaq_jobs": 0,
+    "sales_bu_jobs": 0,
+    "lead_jobs": 0,
+    "membership_sale_jobs": 0,
+    "replacement_jobs": 0,
+    "replacement_revenue": 0.0,
+    "replacement_equipment": 0,
+    "replacement_paid_addons": 0,
+    "reviews": {
+      "ok": true,
+      "count": 0,
+      "source": "manual - December MTD preview (calendar still Nov 30; zeros pending Dec 1 pull)",
+      "updated": "2026-12-01"
+    },
     "departments": {
-      "source": "business unit performance total revenue",
-      "total_revenue": 313989.2,
-      "total_completed_revenue": 296729.21,
-      "total_jobs": 470,
+      "source": "December board preview - zeros (calendar still Nov 30)",
+      "total_revenue": 0.0,
+      "total_completed_revenue": 0.0,
+      "total_jobs": 0,
       "labor_note": "Labor $ = TotalCosts - Material/PO costs on completed JGM jobs. OT hrs proxy = Paid hours - Worked hours (payroll OT API not available).",
-      "contribution_note": "Cross-dept contribution (extra credit only - ST dept revenue stays BU Total). Replacement/IAQ: tech leads credit the setter job's business unit (JPM jobGeneratedLeadSource.jobId -> origin BU), not Dim_Technician roster home. Marketed Lead / blank lead (or missing setter) with a sold-by selling-job BU in a different department credits that origin dept (createdFromEstimateId -> estimate.jobId -> origin BU). Pure Marketed Lead with no sold-by origin stays on the landing dept with no cross credit. Other BUs: Sold By credits the selling job's business unit the same way. Unresolved setter/selling-job BU rows are reported separately (no silent roster fallback).",
-      "marketed_lead_revenue": 1653.0,
-      "marketed_lead_jobs": 1,
-      "marketed_lead_by_landing": {
-        "Replacement": 1653.0
-      },
+      "contribution_note": "Cross-dept contribution (extra credit only - ST dept revenue stays BU Total).",
+      "marketed_lead_revenue": 0.0,
+      "marketed_lead_jobs": 0,
+      "marketed_lead_by_landing": {},
       "unresolved_lead_setter_bu": {
         "jobs": 0,
         "revenue": 0.0,
@@ -45,625 +49,343 @@
       },
       "departments": [
         {
-          "name": "Replacement",
-          "revenue": 179806.2,
-          "completed_revenue": 179775.2,
-          "adjustment_revenue": 0.0,
-          "non_job_revenue": 31.0,
-          "jobs": 58,
-          "share_pct": 57.3,
-          "avg_ticket": 3100.11,
-          "total_costs": 120292.06,
-          "material_costs": 94708.13,
-          "labor_cost": 25583.93,
-          "labor_pct_of_revenue": 14.2,
-          "paid_hours": 340.0,
-          "worked_hours": 443.3,
-          "ot_hours_proxy": 0.0,
-          "segments": [
-            {
-              "name": "Residential",
-              "revenue": 166806.2,
-              "jobs": 53,
-              "avg_ticket": 3147.29
-            },
-            {
-              "name": "Commercial",
-              "revenue": 13000.0,
-              "jobs": 5,
-              "avg_ticket": 2600.0
-            }
-          ],
-          "business_units": [
-            {
-              "name": "HVAC - Residential Replacement",
-              "revenue": 166806.2,
-              "jobs": 53,
-              "avg_ticket": 3147.29
-            },
-            {
-              "name": "HVAC - Commercial Replacement",
-              "revenue": 13000.0,
-              "jobs": 5,
-              "avg_ticket": 2600.0
-            }
-          ],
-          "top_jobs": [
-            {
-              "job_number": "68808148",
-              "job_type": "[H] Equipment Install Residential (C)",
-              "business_unit": "HVAC - Residential Replacement",
-              "segment": "Residential",
-              "revenue": 21595.0
-            },
-            {
-              "job_number": "85288514",
-              "job_type": "[H] Equipment Install Residential (C)",
-              "business_unit": "HVAC - Residential Replacement",
-              "segment": "Residential",
-              "revenue": 19613.0
-            },
-            {
-              "job_number": "68708946",
-              "job_type": "[H] Equipment Install Residential (C)",
-              "business_unit": "HVAC - Residential Replacement",
-              "segment": "Residential",
-              "revenue": 17548.2
-            },
-            {
-              "job_number": "84774737",
-              "job_type": "[H] Equipment Install Residential (C)",
-              "business_unit": "HVAC - Residential Replacement",
-              "segment": "Residential",
-              "revenue": 16189.0
-            },
-            {
-              "job_number": "68846278",
-              "job_type": "[H] Equipment Install Residential (C)",
-              "business_unit": "HVAC - Residential Replacement",
-              "segment": "Residential",
-              "revenue": 15621.0
-            },
-            {
-              "job_number": "68703190",
-              "job_type": "[H] Equipment Install Residential (C)",
-              "business_unit": "HVAC - Residential Replacement",
-              "segment": "Residential",
-              "revenue": 14988.0
-            },
-            {
-              "job_number": "85424322",
-              "job_type": "[H] Equipment Install Residential (C)",
-              "business_unit": "HVAC - Residential Replacement",
-              "segment": "Residential",
-              "revenue": 14768.0
-            },
-            {
-              "job_number": "68505429",
-              "job_type": "[H] Equipment Install Commercial",
-              "business_unit": "HVAC - Commercial Replacement",
-              "segment": "Commercial",
-              "revenue": 13000.0
-            }
-          ],
-          "generated_for_others": [],
-          "generated_elsewhere_revenue": 0.0,
-          "generated_in_home_revenue": 0.0
-        },
-        {
-          "name": "Service",
-          "revenue": 54915.86,
-          "completed_revenue": 49331.88,
-          "adjustment_revenue": 379.98,
-          "non_job_revenue": 5204.0,
-          "jobs": 140,
-          "share_pct": 17.5,
-          "avg_ticket": 392.26,
-          "total_costs": 18949.89,
-          "material_costs": 5751.48,
-          "labor_cost": 13198.41,
-          "labor_pct_of_revenue": 26.8,
-          "paid_hours": 327.0,
-          "worked_hours": 244.8,
-          "ot_hours_proxy": 82.2,
-          "segments": [
-            {
-              "name": "Residential",
-              "revenue": 42423.24,
-              "jobs": 117,
-              "avg_ticket": 362.59
-            },
-            {
-              "name": "Commercial",
-              "revenue": 12492.62,
-              "jobs": 23,
-              "avg_ticket": 543.16
-            }
-          ],
-          "business_units": [
-            {
-              "name": "HVAC - Residential Service ",
-              "revenue": 42423.24,
-              "jobs": 117,
-              "avg_ticket": 362.59
-            },
-            {
-              "name": "HVAC - Commercial Service ",
-              "revenue": 12492.62,
-              "jobs": 23,
-              "avg_ticket": 543.16
-            }
-          ],
-          "top_jobs": [
-            {
-              "job_number": "84840770",
-              "job_type": "[H] Service Residential",
-              "business_unit": "HVAC - Residential Service ",
-              "segment": "Residential",
-              "revenue": 2610.0
-            },
-            {
-              "job_number": "84905217",
-              "job_type": "[H] Service Commercial",
-              "business_unit": "HVAC - Commercial Service ",
-              "segment": "Commercial",
-              "revenue": 2430.86
-            },
-            {
-              "job_number": "85094387",
-              "job_type": "[H] Service Residential",
-              "business_unit": "HVAC - Residential Service ",
-              "segment": "Residential",
-              "revenue": 2114.75
-            },
-            {
-              "job_number": "68701762",
-              "job_type": "[H] Service Residential",
-              "business_unit": "HVAC - Residential Service ",
-              "segment": "Residential",
-              "revenue": 2095.2
-            },
-            {
-              "job_number": "85212535",
-              "job_type": "[H] Service Residential",
-              "business_unit": "HVAC - Residential Service ",
-              "segment": "Residential",
-              "revenue": 1998.0
-            },
-            {
-              "job_number": "85346374",
-              "job_type": "[H] Rental Property Service",
-              "business_unit": "HVAC - Commercial Service ",
-              "segment": "Commercial",
-              "revenue": 1955.98
-            },
-            {
-              "job_number": "85453512",
-              "job_type": "[H] Service Residential",
-              "business_unit": "HVAC - Residential Service ",
-              "segment": "Residential",
-              "revenue": 1800.0
-            },
-            {
-              "job_number": "68617300",
-              "job_type": "[H] Service Residential",
-              "business_unit": "HVAC - Residential Service ",
-              "segment": "Residential",
-              "revenue": 1212.0
-            }
-          ],
-          "generated_for_others": [
-            {
-              "department": "Replacement",
-              "revenue": 9800.0
-            },
-            {
-              "department": "IAQ",
-              "revenue": 3359.31
-            },
-            {
-              "department": "Maintenance",
-              "revenue": 2745.0
-            }
-          ],
-          "generated_elsewhere_revenue": 15904.31,
-          "generated_in_home_revenue": 22236.09
-        },
-        {
-          "name": "Maintenance",
-          "revenue": 37746.31,
-          "completed_revenue": 26473.3,
-          "adjustment_revenue": 0.01,
-          "non_job_revenue": 11273.0,
-          "jobs": 227,
-          "share_pct": 12.0,
-          "avg_ticket": 166.28,
-          "total_costs": 23859.25,
-          "material_costs": 1611.4,
-          "labor_cost": 22247.85,
-          "labor_pct_of_revenue": 84.0,
-          "paid_hours": 588.1,
-          "worked_hours": 458.5,
-          "ot_hours_proxy": 129.6,
-          "segments": [
-            {
-              "name": "Residential",
-              "revenue": 31274.8,
-              "jobs": 213,
-              "avg_ticket": 146.83
-            },
-            {
-              "name": "Commercial",
-              "revenue": 6471.51,
-              "jobs": 14,
-              "avg_ticket": 462.25
-            }
-          ],
-          "business_units": [
-            {
-              "name": "HVAC -  Residential Maintenance",
-              "revenue": 31274.8,
-              "jobs": 213,
-              "avg_ticket": 146.83
-            },
-            {
-              "name": "HVAC -  Commercial Maintenance",
-              "revenue": 6471.51,
-              "jobs": 14,
-              "avg_ticket": 462.25
-            }
-          ],
-          "top_jobs": [
-            {
-              "job_number": "85638215",
-              "job_type": "[H] Membership Sale",
-              "business_unit": "HVAC -  Commercial Maintenance",
-              "segment": "Commercial",
-              "revenue": 2745.0
-            },
-            {
-              "job_number": "85029253",
-              "job_type": "[H] Maintenance Residential",
-              "business_unit": "HVAC -  Residential Maintenance",
-              "segment": "Residential",
-              "revenue": 1795.26
-            },
-            {
-              "job_number": "67182274",
-              "job_type": "[H] Maintenance Residential",
-              "business_unit": "HVAC -  Residential Maintenance",
-              "segment": "Residential",
-              "revenue": 1423.14
-            },
-            {
-              "job_number": "85354573",
-              "job_type": "[H] Maintenance Commercial",
-              "business_unit": "HVAC -  Commercial Maintenance",
-              "segment": "Commercial",
-              "revenue": 1400.0
-            },
-            {
-              "job_number": "85025860",
-              "job_type": "[H] Maintenance Residential",
-              "business_unit": "HVAC -  Residential Maintenance",
-              "segment": "Residential",
-              "revenue": 1391.64
-            },
-            {
-              "job_number": "68068827",
-              "job_type": "[H] Maintenance Residential",
-              "business_unit": "HVAC -  Residential Maintenance",
-              "segment": "Residential",
-              "revenue": 1373.27
-            },
-            {
-              "job_number": "68041808",
-              "job_type": "[H] Maintenance Residential",
-              "business_unit": "HVAC -  Residential Maintenance",
-              "segment": "Residential",
-              "revenue": 1182.72
-            },
-            {
-              "job_number": "85662916",
-              "job_type": "[H] - Maintenance Department Warranty",
-              "business_unit": "HVAC -  Residential Maintenance",
-              "segment": "Residential",
-              "revenue": 1011.02
-            }
-          ],
-          "generated_for_others": [
-            {
-              "department": "Replacement",
-              "revenue": 32613.0
-            },
-            {
-              "department": "IAQ",
-              "revenue": 14015.5
-            },
-            {
-              "department": "Service",
-              "revenue": 12239.13
-            }
-          ],
-          "generated_elsewhere_revenue": 58867.63,
-          "generated_in_home_revenue": 0.0
-        },
-        {
-          "name": "IAQ",
-          "revenue": 41148.83,
-          "completed_revenue": 41148.83,
-          "adjustment_revenue": 0.0,
-          "non_job_revenue": 0.0,
-          "jobs": 13,
-          "share_pct": 13.1,
-          "avg_ticket": 3165.29,
-          "total_costs": 16823.63,
-          "material_costs": 11475.56,
-          "labor_cost": 5348.07,
-          "labor_pct_of_revenue": 13.0,
-          "paid_hours": 125.0,
-          "worked_hours": 119.0,
-          "ot_hours_proxy": 6.0,
-          "segments": [
-            {
-              "name": "Residential",
-              "revenue": 38998.83,
-              "jobs": 12,
-              "avg_ticket": 3249.9
-            },
-            {
-              "name": "Commercial",
-              "revenue": 2150.0,
-              "jobs": 1,
-              "avg_ticket": 2150.0
-            }
-          ],
-          "business_units": [
-            {
-              "name": "HVAC - Residential IAQ",
-              "revenue": 38998.83,
-              "jobs": 12,
-              "avg_ticket": 3249.9
-            },
-            {
-              "name": "HVAC - Commercial IAQ",
-              "revenue": 2150.0,
-              "jobs": 1,
-              "avg_ticket": 2150.0
-            }
-          ],
-          "top_jobs": [
-            {
-              "job_number": "84812355",
-              "job_type": "[H] Special Project IAQ",
-              "business_unit": "HVAC - Residential IAQ",
-              "segment": "Residential",
-              "revenue": 10102.5
-            },
-            {
-              "job_number": "68711747",
-              "job_type": "[H] Ductwork Install (C)",
-              "business_unit": "HVAC - Residential IAQ",
-              "segment": "Residential",
-              "revenue": 10075.0
-            },
-            {
-              "job_number": "84984998",
-              "job_type": "[H] Special Project IAQ",
-              "business_unit": "HVAC - Residential IAQ",
-              "segment": "Residential",
-              "revenue": 9300.0
-            },
-            {
-              "job_number": "85163115",
-              "job_type": "[H] Special Project IAQ",
-              "business_unit": "HVAC - Residential IAQ",
-              "segment": "Residential",
-              "revenue": 2249.02
-            },
-            {
-              "job_number": "84977858",
-              "job_type": "[H] Special Project IAQ",
-              "business_unit": "HVAC - Commercial IAQ",
-              "segment": "Commercial",
-              "revenue": 2150.0
-            },
-            {
-              "job_number": "85165574",
-              "job_type": "[H] Special Project IAQ",
-              "business_unit": "HVAC - Residential IAQ",
-              "segment": "Residential",
-              "revenue": 2100.0
-            },
-            {
-              "job_number": "68803419",
-              "job_type": "[H] Special Project IAQ",
-              "business_unit": "HVAC - Residential IAQ",
-              "segment": "Residential",
-              "revenue": 1625.0
-            },
-            {
-              "job_number": "68749792",
-              "job_type": "[H] Special Project IAQ",
-              "business_unit": "HVAC - Residential IAQ",
-              "segment": "Residential",
-              "revenue": 1188.0
-            }
-          ],
-          "generated_for_others": [],
-          "generated_elsewhere_revenue": 0.0,
-          "generated_in_home_revenue": 0.0
-        },
-        {
-          "name": "Sales",
-          "revenue": 372.0,
+          "revenue": 0.0,
           "completed_revenue": 0.0,
           "adjustment_revenue": 0.0,
-          "non_job_revenue": 372.0,
-          "jobs": 32,
-          "share_pct": 0.1,
-          "avg_ticket": 11.62,
-          "total_costs": 62.0,
+          "non_job_revenue": 0.0,
+          "jobs": 0,
+          "share_pct": 0.0,
+          "avg_ticket": 0.0,
+          "total_costs": 0.0,
           "material_costs": 0.0,
-          "labor_cost": 62.0,
-          "labor_pct_of_revenue": 16.7,
-          "paid_hours": 44.2,
-          "worked_hours": 77.8,
+          "labor_cost": 0.0,
+          "labor_pct_of_revenue": 0.0,
+          "paid_hours": 0.0,
+          "worked_hours": 0.0,
           "ot_hours_proxy": 0.0,
           "segments": [
             {
+              "name": "Residential",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
+            },
+            {
+              "name": "Commercial",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
+            },
+            {
               "name": "Other",
-              "revenue": 372.0,
-              "jobs": 32,
-              "avg_ticket": 11.62
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
             }
           ],
-          "business_units": [
+          "business_units": [],
+          "generated_for_others": [],
+          "generated_elsewhere_revenue": 0.0,
+          "generated_in_home_revenue": 0.0,
+          "name": "Replacement"
+        },
+        {
+          "revenue": 0.0,
+          "completed_revenue": 0.0,
+          "adjustment_revenue": 0.0,
+          "non_job_revenue": 0.0,
+          "jobs": 0,
+          "share_pct": 0.0,
+          "avg_ticket": 0.0,
+          "total_costs": 0.0,
+          "material_costs": 0.0,
+          "labor_cost": 0.0,
+          "labor_pct_of_revenue": 0.0,
+          "paid_hours": 0.0,
+          "worked_hours": 0.0,
+          "ot_hours_proxy": 0.0,
+          "segments": [
             {
-              "name": "HVAC - Sales",
-              "revenue": 372.0,
-              "jobs": 32,
-              "avg_ticket": 11.62
+              "name": "Residential",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
+            },
+            {
+              "name": "Commercial",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
+            },
+            {
+              "name": "Other",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
             }
           ],
-          "top_jobs": [
+          "business_units": [],
+          "generated_for_others": [],
+          "generated_elsewhere_revenue": 0.0,
+          "generated_in_home_revenue": 0.0,
+          "name": "Service"
+        },
+        {
+          "revenue": 0.0,
+          "completed_revenue": 0.0,
+          "adjustment_revenue": 0.0,
+          "non_job_revenue": 0.0,
+          "jobs": 0,
+          "share_pct": 0.0,
+          "avg_ticket": 0.0,
+          "total_costs": 0.0,
+          "material_costs": 0.0,
+          "labor_cost": 0.0,
+          "labor_pct_of_revenue": 0.0,
+          "paid_hours": 0.0,
+          "worked_hours": 0.0,
+          "ot_hours_proxy": 0.0,
+          "segments": [
             {
-              "job_number": "64141041",
-              "job_type": "[H] HVAC Quote",
-              "business_unit": "HVAC - Sales",
-              "segment": "Other",
-              "revenue": 0.0
+              "name": "Residential",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
             },
             {
-              "job_number": "68663245",
-              "job_type": "[H] HVAC Quote",
-              "business_unit": "HVAC - Sales",
-              "segment": "Other",
-              "revenue": 0.0
+              "name": "Commercial",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
             },
             {
-              "job_number": "68712065",
-              "job_type": "[H] IAQ Quote",
-              "business_unit": "HVAC - Sales",
-              "segment": "Other",
-              "revenue": 0.0
-            },
-            {
-              "job_number": "84807875",
-              "job_type": "[H] HVAC Quote",
-              "business_unit": "HVAC - Sales",
-              "segment": "Other",
-              "revenue": 0.0
-            },
-            {
-              "job_number": "84849480",
-              "job_type": "[H] IAQ Quote",
-              "business_unit": "HVAC - Sales",
-              "segment": "Other",
-              "revenue": 0.0
-            },
-            {
-              "job_number": "84858585",
-              "job_type": "[H] HVAC Quote",
-              "business_unit": "HVAC - Sales",
-              "segment": "Other",
-              "revenue": 0.0
-            },
-            {
-              "job_number": "84960194",
-              "job_type": "[H] IAQ Quote",
-              "business_unit": "HVAC - Sales",
-              "segment": "Other",
-              "revenue": 0.0
-            },
-            {
-              "job_number": "84960962",
-              "job_type": "[H] Estimate Ductwork",
-              "business_unit": "HVAC - Sales",
-              "segment": "Other",
-              "revenue": 0.0
+              "name": "Other",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
             }
           ],
-          "generated_for_others": [
+          "business_units": [],
+          "generated_for_others": [],
+          "generated_elsewhere_revenue": 0.0,
+          "generated_in_home_revenue": 0.0,
+          "name": "Maintenance"
+        },
+        {
+          "revenue": 0.0,
+          "completed_revenue": 0.0,
+          "adjustment_revenue": 0.0,
+          "non_job_revenue": 0.0,
+          "jobs": 0,
+          "share_pct": 0.0,
+          "avg_ticket": 0.0,
+          "total_costs": 0.0,
+          "material_costs": 0.0,
+          "labor_cost": 0.0,
+          "labor_pct_of_revenue": 0.0,
+          "paid_hours": 0.0,
+          "worked_hours": 0.0,
+          "ot_hours_proxy": 0.0,
+          "segments": [
             {
-              "department": "Replacement",
-              "revenue": 135709.2
+              "name": "Residential",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
             },
             {
-              "department": "IAQ",
-              "revenue": 23774.02
+              "name": "Commercial",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
+            },
+            {
+              "name": "Other",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
             }
           ],
-          "generated_elsewhere_revenue": 159483.22,
-          "generated_in_home_revenue": 0.0
+          "business_units": [],
+          "generated_for_others": [],
+          "generated_elsewhere_revenue": 0.0,
+          "generated_in_home_revenue": 0.0,
+          "name": "IAQ"
+        },
+        {
+          "revenue": 0.0,
+          "completed_revenue": 0.0,
+          "adjustment_revenue": 0.0,
+          "non_job_revenue": 0.0,
+          "jobs": 0,
+          "share_pct": 0.0,
+          "avg_ticket": 0.0,
+          "total_costs": 0.0,
+          "material_costs": 0.0,
+          "labor_cost": 0.0,
+          "labor_pct_of_revenue": 0.0,
+          "paid_hours": 0.0,
+          "worked_hours": 0.0,
+          "ot_hours_proxy": 0.0,
+          "segments": [
+            {
+              "name": "Residential",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
+            },
+            {
+              "name": "Commercial",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
+            },
+            {
+              "name": "Other",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
+            }
+          ],
+          "business_units": [],
+          "generated_for_others": [],
+          "generated_elsewhere_revenue": 0.0,
+          "generated_in_home_revenue": 0.0,
+          "name": "Sales"
+        },
+        {
+          "revenue": 0.0,
+          "completed_revenue": 0.0,
+          "adjustment_revenue": 0.0,
+          "non_job_revenue": 0.0,
+          "jobs": 0,
+          "share_pct": 0.0,
+          "avg_ticket": 0.0,
+          "total_costs": 0.0,
+          "material_costs": 0.0,
+          "labor_cost": 0.0,
+          "labor_pct_of_revenue": 0.0,
+          "paid_hours": 0.0,
+          "worked_hours": 0.0,
+          "ot_hours_proxy": 0.0,
+          "segments": [
+            {
+              "name": "Residential",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
+            },
+            {
+              "name": "Commercial",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
+            },
+            {
+              "name": "Other",
+              "revenue": 0.0,
+              "completed_revenue": 0.0,
+              "jobs": 0,
+              "total_costs": 0.0,
+              "material_costs": 0.0,
+              "paid_hours": 0.0,
+              "worked_hours": 0.0,
+              "avg_ticket": 0.0
+            }
+          ],
+          "business_units": [],
+          "generated_for_others": [],
+          "generated_elsewhere_revenue": 0.0,
+          "generated_in_home_revenue": 0.0,
+          "name": "Other"
         }
       ]
-    },
-    "jgm_columns": [
-      "JobNumber",
-      "JobType",
-      "TotalRevenue",
-      "TotalCosts",
-      "GrossMarginPercentage",
-      "GrossMargin",
-      "JobBusinessUnit",
-      "PrimaryTechnician",
-      "JobClass",
-      "LeadGeneratedFromSourceTech",
-      "RecallFor",
-      "SalesFromLeadsCreated",
-      "IsZeroDollarJob",
-      "DispatchServiceFeeOnly",
-      "MemberStatus",
-      "AssignedTechnicians",
-      "SoldBy",
-      "TotalPaidTime",
-      "TotalWorkedHours",
-      "MaterialEquipmentPurchaseOrderCosts",
-      "MaterialEquipmentPurchaseOrderCostsAsPercentageOfSales",
-      "TotalCostsToSalesPercentage"
-    ],
-    "memberships_api": {
-      "ok": true,
-      "count": 24,
-      "activeish": 24,
-      "source": "memberships/v2/tenant/{tenant}/memberships"
-    },
-    "reviews": {
-      "ok": true,
-      "count": 16,
-      "error": "crm/v2/tenant/{tenant}/reviews HTTP 404 Unable to match incoming request to an operation.",
-      "source": "manual (user confirmed 16)",
-      "updated": "2026-11-30"
-    },
-    "jobs_capacity": {
-      "month": {
-        "year": 2026,
-        "month": 11,
-        "capacity": 504,
-        "working_days": 20,
-        "mon_wed_days": 13,
-        "thu_fri_days": 7,
-        "weekend_days": 0,
-        "wednesday_days": 4,
-        "other_weekday_days": 16,
-        "cap_mon_wed": 26,
-        "cap_thu_fri": 26,
-        "cap_weekend": 0,
-        "cap_weekday": 26,
-        "cap_wednesday": 22,
-        "holidays": [
-          "2026-11-26"
-        ],
-        "rules": "Weekdays only: Jacob + Bo @3/day; Austin, JT, Tony, RJ, Eddie @4/day. Mon/Tue/Thu/Fri=26/day; Wed=22/day (one service tech off after weekend). Weekends=0. Holidays excluded."
-      },
-      "to_date": {
-        "capacity": 504,
-        "working_days": 20,
-        "from": "2026-11-01",
-        "to": "2026-11-30"
-      }
     }
   },
-  "notes": "Company Revenue = Job Gross Margin completed-job total. Department pages use ServiceTitan Business Unit Performance Total Revenue (Completed + Non-Job + Adj by BU), which is what ST shows for departments. Replacement jobs = Brian/Justin equipment / paid minisplit / special project. Memberships = customer memberships created MTD, else Membership Sale jobs. Total Jobs = completed jobs excluding install, sales, and IAQ job types, vs weekday tech capacity (Jacob+Bo @3; Austin/JT/Tony/RJ/Eddie @4; Mon/Tue/Thu/Fri 26, Wed 22 for weekend-tech day off; weekends 0; holidays excluded). Revenue per lead = company revenue divided by every completed job except the Sales business unit. Reviews = Google Business Profile MTD when connected, else manual."
+  "notes": "December 2026 board preview - metrics at zero because calendar date is still 2026-11-30; live Dec MTD pull starts Dec 1."
 }
