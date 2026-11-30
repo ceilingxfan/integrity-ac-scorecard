@@ -15,6 +15,7 @@
 | Service → Maintenance | **$2,745.00** |
 | Maintenance → Replacement | **$32,613.00** |
 | Maintenance → Service | **$12,239.13** |
+| Service → IAQ | **$0** (flagged — leave at $0; Amblin looking into unresolved Eddie Glenn #85165574) |
 
 Notable vs prior roster Sold By path:
 - Replacement → Service **$1,955.98 removed** (#85346374 Brian Smith roster said Replacement; selling job BU was Commercial Service → in-home Service).

@@ -2,10 +2,15 @@
 
 from __future__ import annotations
 
+import sys
 from collections import defaultdict
 from datetime import date
+from pathlib import Path
 
-from kpi_dashboard.departments import (
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from kpi_dashboard.departments import (  # noqa: E402
     _as_float,
     _col_index,
     classify_bu,
