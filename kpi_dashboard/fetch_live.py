@@ -515,6 +515,90 @@ def fetch_lead_setter_departments(
     return setter_dept_by_job
 
 
+def fetch_sold_by_departments(
+    client: STClient,
+    jgm_columns: list[str],
+    jgm_rows: list[list[Any]],
+) -> dict[str, str]:
+    """Map landing job number → selling-job department via createdFromEstimateId.
+
+    Resolves non-Replacement/IAQ rows with a non-blank Sold By. Path:
+    landing job → createdFromEstimateId → estimate.jobId → selling job BU →
+    classify_bu. Jobs whose selling job BU cannot be recovered are omitted
+    (enrich reports them as unresolved).
+    """
+    from kpi_dashboard.departments import (
+        _as_float,
+        _col_index,
+        classify_bu,
+        is_marketed_or_blank_lead,
+    )
+
+    rev_i = _col_index(jgm_columns, {"total revenue", "totalrevenue", "jobs total revenue"})
+    bu_i = _col_index(jgm_columns, {"job business unit", "jobbusinessunit", "business unit"})
+    num_i = _col_index(jgm_columns, {"job number", "jobnumber"})
+    sold_i = _col_index(jgm_columns, {"sold by", "soldby"})
+    if num_i is None or bu_i is None or sold_i is None:
+        return {}
+
+    need: list[str] = []
+    for row in jgm_rows:
+        bu = str(row[bu_i]) if bu_i < len(row) else ""
+        landing, _ = classify_bu(bu)
+        if landing in {"Replacement", "IAQ"}:
+            continue
+        rev = _as_float(row[rev_i]) if rev_i is not None and rev_i < len(row) else 0.0
+        if rev <= 0.01:
+            continue
+        sold_by = str(row[sold_i]) if sold_i < len(row) else ""
+        if is_marketed_or_blank_lead(sold_by):
+            continue
+        job_number = str(row[num_i]) if num_i < len(row) else ""
+        if job_number:
+            need.append(job_number)
+    if not need:
+        return {}
+
+    bu_map = fetch_business_unit_name_map(client)
+    sold_dept_by_job: dict[str, str] = {}
+    for job_number in need:
+        landing = get_job_by_number(client, job_number)
+        if not landing:
+            continue
+        est_id = landing.get("createdFromEstimateId")
+        if not est_id:
+            continue
+        status, estimate = client.get_raw(
+            f"sales/v2/tenant/{{tenant}}/estimates/{int(est_id)}"
+        )
+        if status != 200 or not isinstance(estimate, dict):
+            continue
+        origin_id = estimate.get("jobId")
+        if not origin_id:
+            # Fall back to estimate BU when selling job id is missing.
+            bu_name = str(estimate.get("businessUnitName") or "")
+            if not bu_name:
+                bu_name = bu_map.get(int(estimate.get("businessUnitId") or 0), "")
+            dept, _ = classify_bu(bu_name)
+            if dept:
+                sold_dept_by_job[job_number] = dept
+            continue
+        try:
+            origin = client.get(f"jpm/v2/tenant/{{tenant}}/jobs/{int(origin_id)}")
+        except Exception:  # noqa: BLE001
+            continue
+        bu_id = origin.get("businessUnitId")
+        bu_name = bu_map.get(int(bu_id or 0), "")
+        if not bu_name:
+            bu_name = str(estimate.get("businessUnitName") or "")
+        if not bu_name:
+            continue
+        dept, _ = classify_bu(bu_name)
+        if dept:
+            sold_dept_by_job[job_number] = dept
+    return sold_dept_by_job
+
+
 def build_department_summary(
     jgm_columns: list[str],
     jgm_rows: list[list[Any]],
@@ -523,19 +607,28 @@ def build_department_summary(
     *,
     client: STClient | None = None,
     setter_dept_by_job: dict[str, str] | None = None,
+    sold_dept_by_job: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """Prefer BUP Total Revenue for department dollars; enrich with JGM labor/OT/credits."""
     from kpi_dashboard.departments import enrich_departments_from_jgm, summarize_bup_rows, summarize_departments
 
     setter_map = setter_dept_by_job
-    if setter_map is None and client is not None:
-        setter_map = fetch_lead_setter_departments(client, jgm_columns, jgm_rows)
+    sold_map = sold_dept_by_job
+    if client is not None:
+        if setter_map is None:
+            setter_map = fetch_lead_setter_departments(client, jgm_columns, jgm_rows)
+        if sold_map is None:
+            sold_map = fetch_sold_by_departments(client, jgm_columns, jgm_rows)
 
     if bup_columns is not None and bup_rows is not None:
         base = summarize_bup_rows(bup_columns, bup_rows)
         base["from_bup"] = True
         return enrich_departments_from_jgm(
-            base, jgm_columns, jgm_rows, setter_dept_by_job=setter_map
+            base,
+            jgm_columns,
+            jgm_rows,
+            setter_dept_by_job=setter_map,
+            sold_dept_by_job=sold_map,
         )
     rev_i = _col_index(jgm_columns, REVENUE_KEYS)
     bu_i = _col_index(jgm_columns, BU_KEYS)
@@ -549,6 +642,7 @@ def build_department_summary(
         job_num_index=num_i,
         job_type_index=type_i,
         setter_dept_by_job=setter_map,
+        sold_dept_by_job=sold_map,
     )
 
 

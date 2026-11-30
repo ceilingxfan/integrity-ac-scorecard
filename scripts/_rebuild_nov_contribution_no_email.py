@@ -85,6 +85,9 @@ def main() -> None:
             )
     marketed = float(departments.get("marketed_lead_revenue") or 0)
     print(f"\nMarketed Lead (Repl/IAQ, no cross credit): ${marketed:,.2f}")
+    marketed_by = departments.get("marketed_lead_by_landing") or {}
+    for landing, amt in sorted(marketed_by.items()):
+        print(f"  {landing}: ${float(amt):,.2f}")
     unresolved = departments.get("unresolved_lead_setter_bu") or {}
     print(
         f"Unresolved lead-setter BU: {unresolved.get('jobs', 0)} jobs / "
@@ -94,6 +97,17 @@ def main() -> None:
         print(
             f"  #{row.get('job_number')} {row.get('landing_department')} "
             f"${float(row.get('revenue') or 0):,.2f} lead={row.get('lead')!r} "
+            f"({row.get('reason')})"
+        )
+    unresolved_sold = departments.get("unresolved_sold_by_setter_bu") or {}
+    print(
+        f"Unresolved Sold-By selling-job BU: {unresolved_sold.get('jobs', 0)} jobs / "
+        f"${float(unresolved_sold.get('revenue') or 0):,.2f}"
+    )
+    for row in unresolved_sold.get("detail") or []:
+        print(
+            f"  #{row.get('job_number')} {row.get('landing_department')} "
+            f"${float(row.get('revenue') or 0):,.2f} sold_by={row.get('sold_by')!r} "
             f"({row.get('reason')})"
         )
     print(f"\nnote: {departments.get('contribution_note')}")

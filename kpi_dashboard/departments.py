@@ -216,6 +216,7 @@ def enrich_departments_from_jgm(
     rows: list[list[Any]],
     *,
     setter_dept_by_job: dict[str, str] | None = None,
+    sold_dept_by_job: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """Add labor/OT proxies, top jobs, and sold/lead cross-department credits from JGM.
 
@@ -226,7 +227,9 @@ def enrich_departments_from_jgm(
       (JPM jobGeneratedLeadSource.jobId → origin job BU), NOT Dim_Technician
       roster home and NOT the landing job's BU.
       If the setter job BU cannot be recovered, count as unresolved (no roster fallback).
-    - Other landings: Sold By else lead, mapped via tech roster home (unchanged).
+    - Other landings: Sold By credits the department of the *selling job's business unit*
+      (createdFromEstimateId → estimate.jobId → selling job BU), NOT roster home
+      and NOT the landing job's BU. Unresolved selling-job BU → no roster fallback.
     """
     rev_i = _col_index(columns, {"total revenue", "totalrevenue", "jobs total revenue"})
     cost_i = _col_index(columns, {"total costs", "totalcosts"})
@@ -248,8 +251,8 @@ def enrich_departments_from_jgm(
         {"lead generated from source tech", "leadgeneratedfromsourcetech"},
     )
 
-    tech_map = load_tech_home_departments()
     setter_map = setter_dept_by_job or {}
+    sold_map = sold_dept_by_job or {}
     buckets: dict[str, dict[str, Any]] = departments.get("departments") or {}
     if isinstance(buckets, list):
         # already finalized list — shouldn't happen for enrich input
@@ -262,6 +265,8 @@ def enrich_departments_from_jgm(
     marketed_by_landing: dict[str, float] = {}
     unresolved_jobs: list[dict[str, Any]] = []
     unresolved_revenue = 0.0
+    unresolved_sold_jobs: list[dict[str, Any]] = []
+    unresolved_sold_revenue = 0.0
 
     for row in rows:
         rev = _as_float(row[rev_i]) if rev_i is not None and rev_i < len(row) else 0.0
@@ -322,10 +327,26 @@ def enrich_departments_from_jgm(
                     )
                 continue
         else:
-            source_name = sold_by or lead
-            if is_marketed_or_blank_lead(source_name):
+            # Sold By: credit selling job's BU department (not roster home).
+            if is_marketed_or_blank_lead(sold_by):
                 continue
-            source_dept = resolve_tech_department(source_name, tech_map)
+            source_dept = sold_map.get(job_number) or ""
+            if not source_dept:
+                if rev > 0.01:
+                    unresolved_sold_revenue += rev
+                    unresolved_sold_jobs.append(
+                        {
+                            "job_number": job_number,
+                            "landing_department": landing_dept,
+                            "sold_by": sold_by,
+                            "revenue": round(rev, 2),
+                            "reason": (
+                                "selling job BU not recovered from "
+                                "createdFromEstimateId → estimate.jobId"
+                            ),
+                        }
+                    )
+                continue
         if source_dept and rev > 0.01:
             generated.setdefault(source_dept, {})
             generated[source_dept][landing_dept] = float(
@@ -437,8 +458,10 @@ def enrich_departments_from_jgm(
             "Replacement/IAQ: LeadGeneratedFromSourceTech identifies the lead; Marketed Lead "
             "stays on the landing dept with no cross credit. Tech leads credit the department "
             "of the setter job's business unit (JPM jobGeneratedLeadSource.jobId → origin BU), "
-            "not Dim_Technician roster home. Unresolved setter-BU rows are reported separately "
-            "(no silent roster fallback). Other BUs: Sold By else lead via tech roster."
+            "not Dim_Technician roster home. Other BUs: Sold By credits the selling job's "
+            "business unit (createdFromEstimateId → estimate.jobId → origin BU), not roster "
+            "home. Unresolved setter/selling-job BU rows are reported separately "
+            "(no silent roster fallback)."
         ),
         "marketed_lead_revenue": round(marketed_lead_revenue, 2),
         "marketed_lead_jobs": marketed_lead_jobs,
@@ -449,6 +472,11 @@ def enrich_departments_from_jgm(
             "jobs": len(unresolved_jobs),
             "revenue": round(unresolved_revenue, 2),
             "detail": unresolved_jobs,
+        },
+        "unresolved_sold_by_setter_bu": {
+            "jobs": len(unresolved_sold_jobs),
+            "revenue": round(unresolved_sold_revenue, 2),
+            "detail": unresolved_sold_jobs,
         },
         "departments": out_depts,
     }
@@ -469,6 +497,7 @@ def summarize_departments(
     sold_index: int | None = None,
     lead_index: int | None = None,
     setter_dept_by_job: dict[str, str] | None = None,
+    sold_dept_by_job: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """Fallback: aggregate completed-job revenue/jobs by department from JGM only."""
     departments = {name: _empty_dept() for name in DEPARTMENT_ORDER}
@@ -499,5 +528,9 @@ def summarize_departments(
         "departments": departments,
     }
     return enrich_departments_from_jgm(
-        base, columns, rows, setter_dept_by_job=setter_dept_by_job
+        base,
+        columns,
+        rows,
+        setter_dept_by_job=setter_dept_by_job,
+        sold_dept_by_job=sold_dept_by_job,
     )

@@ -449,18 +449,20 @@ def _draw_contribution_banner(pdf: FPDF, departments: dict[str, Any], *, y: floa
     pdf.cell(
         0,
         3.2,
-        "Turnover/lead credit: Repl/IAQ tech leads credit setter job BU dept "
-        "(jobGeneratedLeadSource); Marketed Lead stays on landing (no cross credit). "
-        "Extra credit - dept revenue still BU Total Revenue.",
+        "Lead: Repl/IAQ tech leads → setter job BU (jobGeneratedLeadSource). "
+        "Sold By: other BUs → selling job BU (createdFromEstimateId). "
+        "Marketed Lead stays on landing. Extra credit - dept revenue still BU Total.",
     )
-    if flows:
-        pdf.set_xy(16, y + 11)
-        pdf.set_font("Helvetica", "B", 7.5)
-        pdf.set_text_color(*WHITE)
-        chips = [f"{src} -> {dest} {_money(amt)}" for src, dest, amt in flows[:6]]
+    pdf.set_xy(16, y + 11)
+    pdf.set_font("Helvetica", "B", 7.5)
+    pdf.set_text_color(*WHITE)
+    chips = [f"{src} -> {dest} {_money(amt)}" for src, dest, amt in flows[:5]]
+    # Always flag Service → IAQ (leave at $0 when unresolved — do not force a number).
+    if not any(src == "Service" and dest == "IAQ" for src, dest, _ in flows):
+        chips.append("Service -> IAQ $0")
+    if chips:
         pdf.cell(0, 5, "   ·   ".join(chips))
     else:
-        pdf.set_xy(16, y + 11)
         pdf.set_font("Helvetica", "", 7)
         pdf.set_text_color(*MUTED)
         pdf.cell(0, 5, "No cross-department lead/sold revenue this month.")
