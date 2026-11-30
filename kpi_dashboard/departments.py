@@ -471,12 +471,12 @@ def enrich_departments_from_jgm(
             "OT hrs proxy = Paid hours - Worked hours (payroll OT API not available)."
         ),
         "contribution_note": (
-            "Cross-dept contribution (extra credit only — ST dept revenue stays BU Total). "
+            "Cross-dept contribution (extra credit only - ST dept revenue stays BU Total). "
             "Replacement/IAQ: tech leads credit the setter job's business unit "
-            "(JPM jobGeneratedLeadSource.jobId → origin BU), not Dim_Technician roster home. "
+            "(JPM jobGeneratedLeadSource.jobId -> origin BU), not Dim_Technician roster home. "
             "Marketed Lead / blank lead (or missing setter) with a sold-by selling-job BU "
             "in a different department credits that origin dept "
-            "(createdFromEstimateId → estimate.jobId → origin BU). Pure Marketed Lead with "
+            "(createdFromEstimateId -> estimate.jobId -> origin BU). Pure Marketed Lead with "
             "no sold-by origin stays on the landing dept with no cross credit. Other BUs: "
             "Sold By credits the selling job's business unit the same way. Unresolved "
             "setter/selling-job BU rows are reported separately (no silent roster fallback)."

@@ -283,8 +283,10 @@ def _draw_department_breakdown_page(pdf: FPDF, *, as_of, sample, departments: di
     pdf.cell(
         0,
         4,
-        f"ST Business Unit Performance Total Revenue (Completed + Non-Job + Adj)  ·  "
-        f"{_money(total_rev)}  ·  {total_jobs} completed jobs  ·  {source}",
+        _pdf_text(
+            f"ST Business Unit Performance Total Revenue (Completed + Non-Job + Adj)  ·  "
+            f"{_money(total_rev)}  ·  {total_jobs} completed jobs  ·  {source}"
+        ),
     )
 
     if not depts:
@@ -450,9 +452,9 @@ def _draw_contribution_banner(pdf: FPDF, departments: dict[str, Any], *, y: floa
     pdf.cell(
         0,
         3.2,
-        "Lead: Repl/IAQ tech leads -> setter job BU (jobGeneratedLeadSource). "
-        "Sold By: other BUs -> selling job BU (createdFromEstimateId). "
-        "Marketed Lead stays on landing. Extra credit - dept revenue still BU Total.",
+        "Lead: Repl/IAQ tech leads -> setter job BU. Marketed Lead + differing "
+        "sold-by origin job BU also credits. Pure Marketed (no sold-by origin) "
+        "stays on landing. Extra credit - dept revenue still BU Total.",
     )
     pdf.set_xy(16, y + 11)
     pdf.set_font("Helvetica", "B", 7.5)

@@ -25,27 +25,18 @@
       "source": "business unit performance total revenue",
       "total_revenue": 313989.2,
       "total_completed_revenue": 296729.21,
-      "total_jobs": 466,
+      "total_jobs": 470,
       "labor_note": "Labor $ = TotalCosts - Material/PO costs on completed JGM jobs. OT hrs proxy = Paid hours - Worked hours (payroll OT API not available).",
-      "contribution_note": "Cross-dept contribution (extra credit only \u2014 ST dept revenue stays BU Total). Replacement/IAQ: LeadGeneratedFromSourceTech identifies the lead; Marketed Lead stays on the landing dept with no cross credit. Tech leads credit the department of the setter job's business unit (JPM jobGeneratedLeadSource.jobId \u2192 origin BU), not Dim_Technician roster home. Other BUs: Sold By credits the selling job's business unit (createdFromEstimateId \u2192 estimate.jobId \u2192 origin BU), not roster home. Unresolved setter/selling-job BU rows are reported separately (no silent roster fallback).",
-      "marketed_lead_revenue": 176411.03,
-      "marketed_lead_jobs": 20,
+      "contribution_note": "Cross-dept contribution (extra credit only - ST dept revenue stays BU Total). Replacement/IAQ: tech leads credit the setter job's business unit (JPM jobGeneratedLeadSource.jobId -> origin BU), not Dim_Technician roster home. Marketed Lead / blank lead (or missing setter) with a sold-by selling-job BU in a different department credits that origin dept (createdFromEstimateId -> estimate.jobId -> origin BU). Pure Marketed Lead with no sold-by origin stays on the landing dept with no cross credit. Other BUs: Sold By credits the selling job's business unit the same way. Unresolved setter/selling-job BU rows are reported separately (no silent roster fallback).",
+      "marketed_lead_revenue": 1653.0,
+      "marketed_lead_jobs": 1,
       "marketed_lead_by_landing": {
-        "IAQ": 39048.83,
-        "Replacement": 137362.2
+        "Replacement": 1653.0
       },
       "unresolved_lead_setter_bu": {
-        "jobs": 1,
-        "revenue": 2100.0,
-        "detail": [
-          {
-            "job_number": "85165574",
-            "landing_department": "IAQ",
-            "lead": "Eddie Glenn",
-            "revenue": 2100.0,
-            "reason": "setter job BU not recovered from jobGeneratedLeadSource"
-          }
-        ]
+        "jobs": 0,
+        "revenue": 0.0,
+        "detail": []
       },
       "unresolved_sold_by_setter_bu": {
         "jobs": 0,
@@ -165,22 +156,22 @@
           "completed_revenue": 49331.88,
           "adjustment_revenue": 379.98,
           "non_job_revenue": 5204.0,
-          "jobs": 137,
+          "jobs": 140,
           "share_pct": 17.5,
-          "avg_ticket": 400.85,
-          "total_costs": 18906.61,
+          "avg_ticket": 392.26,
+          "total_costs": 18949.89,
           "material_costs": 5751.48,
-          "labor_cost": 13155.13,
-          "labor_pct_of_revenue": 26.7,
-          "paid_hours": 326.1,
-          "worked_hours": 243.9,
+          "labor_cost": 13198.41,
+          "labor_pct_of_revenue": 26.8,
+          "paid_hours": 327.0,
+          "worked_hours": 244.8,
           "ot_hours_proxy": 82.2,
           "segments": [
             {
               "name": "Residential",
               "revenue": 42423.24,
-              "jobs": 114,
-              "avg_ticket": 372.13
+              "jobs": 117,
+              "avg_ticket": 362.59
             },
             {
               "name": "Commercial",
@@ -193,8 +184,8 @@
             {
               "name": "HVAC - Residential Service ",
               "revenue": 42423.24,
-              "jobs": 114,
-              "avg_ticket": 372.13
+              "jobs": 117,
+              "avg_ticket": 362.59
             },
             {
               "name": "HVAC - Commercial Service ",
@@ -267,11 +258,15 @@
               "revenue": 9800.0
             },
             {
+              "department": "IAQ",
+              "revenue": 3359.31
+            },
+            {
               "department": "Maintenance",
               "revenue": 2745.0
             }
           ],
-          "generated_elsewhere_revenue": 12545.0,
+          "generated_elsewhere_revenue": 15904.31,
           "generated_in_home_revenue": 22236.09
         },
         {
@@ -280,22 +275,22 @@
           "completed_revenue": 26473.3,
           "adjustment_revenue": 0.01,
           "non_job_revenue": 11273.0,
-          "jobs": 226,
+          "jobs": 227,
           "share_pct": 12.0,
-          "avg_ticket": 167.02,
+          "avg_ticket": 166.28,
           "total_costs": 23859.25,
           "material_costs": 1611.4,
           "labor_cost": 22247.85,
           "labor_pct_of_revenue": 84.0,
-          "paid_hours": 585.8,
-          "worked_hours": 456.7,
-          "ot_hours_proxy": 129.1,
+          "paid_hours": 588.1,
+          "worked_hours": 458.5,
+          "ot_hours_proxy": 129.6,
           "segments": [
             {
               "name": "Residential",
               "revenue": 31274.8,
-              "jobs": 212,
-              "avg_ticket": 147.52
+              "jobs": 213,
+              "avg_ticket": 146.83
             },
             {
               "name": "Commercial",
@@ -308,8 +303,8 @@
             {
               "name": "HVAC -  Residential Maintenance",
               "revenue": 31274.8,
-              "jobs": 212,
-              "avg_ticket": 147.52
+              "jobs": 213,
+              "avg_ticket": 146.83
             },
             {
               "name": "HVAC -  Commercial Maintenance",
@@ -382,11 +377,15 @@
               "revenue": 32613.0
             },
             {
+              "department": "IAQ",
+              "revenue": 14015.5
+            },
+            {
               "department": "Service",
               "revenue": 12239.13
             }
           ],
-          "generated_elsewhere_revenue": 44852.13,
+          "generated_elsewhere_revenue": 58867.63,
           "generated_in_home_revenue": 0.0
         },
         {
@@ -585,8 +584,17 @@
               "revenue": 0.0
             }
           ],
-          "generated_for_others": [],
-          "generated_elsewhere_revenue": 0.0,
+          "generated_for_others": [
+            {
+              "department": "Replacement",
+              "revenue": 135709.2
+            },
+            {
+              "department": "IAQ",
+              "revenue": 23774.02
+            }
+          ],
+          "generated_elsewhere_revenue": 159483.22,
           "generated_in_home_revenue": 0.0
         }
       ]
